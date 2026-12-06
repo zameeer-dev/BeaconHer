@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeNet — Women's Safety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Figtree,system-ui,Segoe UI,Arial,sans-serif;transition:background-color .45s,color .45s;-webkit-font-smoothing:antialiased}
+body,.sidebar,.card,.item,.btn,.tag,.notice,.field input,.field select,.field textarea,.topbar,.theme-option,.nav button{transition:background-color .45s,color .45s,border-color .45s}
+h1,h2,h3,.brand,.stat,.sosbutton,.you,.stats b{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+body[data-theme=daylight]{--bg:#f2f6f1;--surface:#fff;--surface2:#e8efe9;--ink:#14302a;--muted:#567068;--line:#d5e0d8;--brand:#1e7b63;--brand-ink:#fff;--brand-soft:#ddefe6;--sos:#d63227;--sos-ink:#fff;--ok:#1e7b63;--warn:#9a6208;--warn-soft:#fbefd5}
+body[data-theme=lilac]{--bg:#f5f2fa;--surface:#fff;--surface2:#ece7f6;--ink:#2a2144;--muted:#6b6285;--line:#ddd5ec;--brand:#6f4fc4;--brand-ink:#fff;--brand-soft:#e7dff7;--sos:#d63227;--sos-ink:#fff;--ok:#2d7d62;--warn:#946010;--warn-soft:#f8ecd6}
+body[data-theme=rose]{--bg:#fbf3f5;--surface:#fff;--surface2:#f5e6ea;--ink:#3a1727;--muted:#86606e;--line:#ebd3da;--brand:#b02f68;--brand-ink:#fff;--brand-soft:#f8dce6;--sos:#d9440f;--sos-ink:#fff;--ok:#2d7d62;--warn:#946010;--warn-soft:#f8ecd6}
+body[data-theme=sky]{--bg:#eff5fa;--surface:#fff;--surface2:#e2ecf5;--ink:#12293f;--muted:#566f88;--line:#d0deea;--brand:#1f6fb5;--brand-ink:#fff;--brand-soft:#dbe9f6;--sos:#d63227;--sos-ink:#fff;--ok:#1e7b63;--warn:#946010;--warn-soft:#f8ecd6}
+body[data-theme=nightlight]{color-scheme:dark;--bg:#1a1730;--surface:#25213f;--surface2:#2f2a4d;--ink:#f1eefa;--muted:#a9a3c6;--line:#3a3560;--brand:#ffc25e;--brand-ink:#2b1d00;--brand-soft:#3b3252;--sos:#ff5c4d;--sos-ink:#2b0805;--ok:#7fe0b6;--warn:#ffc25e;--warn-soft:#41355a}
+body[data-theme=evergreen]{color-scheme:dark;--bg:#0f2420;--surface:#17332d;--surface2:#1f3f38;--ink:#e9f5ef;--muted:#9dbbb0;--line:#2b4d44;--brand:#6eddb3;--brand-ink:#06261c;--brand-soft:#214a40;--sos:#ff6a57;--sos-ink:#2b0805;--ok:#6eddb3;--warn:#f1c675;--warn-soft:#3b3a2a}
+.app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--surface);border-right:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px;font-size:21px;font-weight:700;letter-spacing:-.3px}
+.brandmark{width:34px;height:34px;border-radius:50%;border:3px solid var(--brand);display:grid;place-items:center;font-size:0;position:relative}
+.brandmark:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--brand)}
+.navlabel{font-size:12px;color:var(--muted);padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:3px}
+.nav button{width:100%;border:0;background:transparent;color:var(--muted);padding:11px 12px;border-radius:12px;text-align:left;display:flex;align-items:center;gap:12px;font-weight:600;min-height:44px}
+.nav button:hover{background:var(--surface2);color:var(--ink)}.nav button.active{background:var(--brand-soft);color:var(--brand)}
+.sidebarbottom{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}.userchip{display:flex;align-items:center;gap:10px;padding:8px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700;flex-shrink:0}
+main{min-width:0;padding:30px clamp(17px,4vw,52px) 90px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.heading-group{display:flex;align-items:center;gap:12px;min-width:0}
+.eyebrow{font-size:13px;color:var(--brand);font-weight:700}
+.title{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;line-height:1.1;margin:4px 0 4px;font-weight:700}.sub{margin:0;color:var(--muted)}
+.topactions{display:flex;gap:9px;align-items:center}
+.menu-toggle{display:none;border:1px solid var(--line);background:var(--surface);width:42px;height:42px;border-radius:12px;font-size:20px}
+.drawer-backdrop{display:none}
+.btn{border:1.5px solid var(--line);background:var(--surface);padding:10px 18px;border-radius:999px;font-weight:600;transition:transform .15s,background-color .3s,border-color .3s}
+.btn:hover{border-color:var(--brand);transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.danger{background:transparent;border-color:color-mix(in srgb,var(--sos) 45%,transparent);color:var(--sos)}
+.grid{display:grid;gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;min-width:0}
+.card h2,.card h3{margin:0 0 6px;letter-spacing:-.4px}.card h2{font-size:22px}.card p{color:var(--muted);margin:5px 0}
+.card.hero{border-radius:28px;background:var(--brand-soft);border-color:transparent;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding:clamp(22px,3.4vw,40px)}
+.hero h2{font-size:clamp(26px,3.2vw,36px);line-height:1.12;letter-spacing:-1px}.hero p{color:var(--ink);opacity:.78;max-width:46ch}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0 4px}.stats b{display:block;font-size:30px;line-height:1.1;letter-spacing:-1px}.stats span{font-size:13px;color:var(--muted)}
+.stat{font-size:30px;font-weight:700;margin-top:12px}
+.tag{display:inline-flex;padding:4px 11px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
+.list{display:grid;gap:9px;margin-top:14px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;background:var(--bg);border:1px solid var(--line);border-radius:14px;width:100%;text-align:left}
+button.item:hover{border-color:var(--brand)}.item small{display:block;color:var(--muted)}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:14px}
+.notice{border-left:4px solid var(--warn);background:var(--warn-soft);color:var(--ink);border-radius:6px 14px 14px 6px;padding:12px 16px;margin:16px 0}.muted{color:var(--muted)}
+.view{display:none}.view.active{display:block;animation:viewIn .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}}
+.circle{position:relative;width:min(100%,340px);aspect-ratio:1;justify-self:center;border:0;background:none;padding:0}
+.ring{position:absolute;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--brand) 35%,transparent);animation:ringIn 1s cubic-bezier(.2,.8,.2,1) both}
+.r1{inset:0}.r2{inset:17%;animation-delay:.14s;border-style:dashed}.r3{inset:32%;animation-delay:.28s;background:var(--surface);border-color:transparent}
+.circle:hover .r2{border-color:var(--brand)}
+.you{position:absolute;inset:40%;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:24px;font-weight:700;animation:popY .5s .55s cubic-bezier(.3,1.6,.5,1) both}
+.node{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--surface);border:2px solid var(--brand);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px;animation:popN .5s cubic-bezier(.3,1.6,.5,1) both}
+.node.ghost{border:2px dashed var(--line);color:var(--muted);background:transparent}
+@keyframes ringIn{from{transform:scale(.45);opacity:0}}@keyframes popY{from{transform:scale(0)}}@keyframes popN{from{transform:translate(-50%,-50%) scale(0)}}
+.sosarea{text-align:center;padding:28px 12px}
+.beacon{position:relative;width:200px;height:200px;margin:46px auto 38px}
+.beacon:before,.beacon:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sos);opacity:0;animation:beacon 3s ease-out infinite}.beacon:after{animation-delay:1.5s}
+@keyframes beacon{0%{transform:scale(1);opacity:.32}100%{transform:scale(1.8);opacity:0}}
+.sosbutton{position:relative;z-index:1;width:100%;height:100%;border:0;border-radius:50%;background:var(--sos);color:var(--sos-ink);font-size:38px;font-weight:800;box-shadow:inset 0 0 0 9px #ffffff2e;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .2s}
+.holdring{position:absolute;inset:-13px;width:calc(100% + 26px);height:calc(100% + 26px);transform:rotate(-90deg);z-index:2;pointer-events:none}
+.holdring circle{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;transition:stroke-dashoffset .25s}
+.beacon.holding .holdring circle{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s linear}.beacon.holding .sosbutton{transform:scale(.95)}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;border:0;border-radius:99px;background:var(--sos);color:var(--sos-ink);font-weight:800;padding:13px 22px;box-shadow:0 8px 24px color-mix(in srgb,var(--sos) 40%,transparent)}
+body[data-view=sos] .fab{display:none}
+.mapbox{min-height:240px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface2);display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.mapbox:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,transparent 0 38px,var(--line) 39px 40px),repeating-linear-gradient(125deg,transparent 0 56px,var(--line) 57px 58px);opacity:.7}
+.mapcontent{position:relative}.pin{font-size:34px;color:var(--brand)}
+.profilehead{display:flex;gap:14px;align-items:center}.profilehead .avatar{width:58px;height:58px;font-size:20px}
+.analytics-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.chart-wrap{height:220px;display:flex;align-items:flex-end;gap:clamp(8px,2vw,18px);padding:22px 8px 28px;border-bottom:1.5px solid var(--line)}
+.bar-group{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:9px;min-width:0}
+.bar{width:min(34px,70%);min-height:8px;border-radius:10px 10px 3px 3px;background:var(--brand);transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.bar-group:nth-child(2) .bar{animation-delay:.06s}.bar-group:nth-child(3) .bar{animation-delay:.12s}.bar-group:nth-child(4) .bar{animation-delay:.18s}.bar-group:nth-child(5) .bar{animation-delay:.24s}.bar-group:nth-child(6) .bar{animation-delay:.3s}.bar-group:nth-child(7) .bar{animation-delay:.36s}
+.bar.alt{background:color-mix(in srgb,var(--brand) 38%,var(--surface))}@keyframes grow{from{transform:scaleY(0)}}
+.bar-label{font-size:12px;color:var(--muted)}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:13px}
+.legend span{display:flex;align-items:center;gap:7px}.dot{width:9px;height:9px;border-radius:50%;background:var(--brand)}.dot.alt{background:color-mix(in srgb,var(--brand) 38%,var(--surface))}
+.metric-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0}.metric-value{font-size:20px;font-weight:700}
+.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.chart-note{font-size:12px;color:var(--muted);margin-top:12px}
+.livemap{height:min(62vh,460px);min-height:300px;border-radius:var(--r);border:1px solid var(--line);margin-top:16px;position:relative;overflow:hidden;background:var(--surface2);isolation:isolate}.livemap #map{height:100%}.livemap .mapcontent{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.livemap [hidden]{display:none}.readout{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}.readout b{color:var(--ink)}
+.theme-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.theme-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px;margin-top:20px}
+.theme-option{text-align:left;padding:9px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);display:grid;gap:5px;transition:transform .2s,border-color .3s,box-shadow .3s}
+.theme-option:hover{transform:translateY(-2px);border-color:var(--brand)}
+.theme-option[aria-pressed=true]{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.theme-option strong{font-size:14px;padding:0 3px}.theme-option small{font-size:12px;color:var(--muted);padding:0 3px 3px}
+.theme-preview{height:70px;border-radius:10px;padding:10px;display:flex;align-items:flex-end;gap:6px;background:var(--p-bg)}
+.theme-preview i{flex:1;height:26px;border-radius:6px;background:var(--p-card)}.theme-preview i:first-child{background:var(--p-brand);height:40px}.theme-preview i:last-child{background:var(--p-sos);flex:0 0 14px;height:14px;border-radius:50%}
+.p-daylight{--p-bg:#f2f6f1;--p-card:#fff;--p-brand:#1e7b63;--p-sos:#d63227}.p-lilac{--p-bg:#f5f2fa;--p-card:#fff;--p-brand:#6f4fc4;--p-sos:#d63227}.p-rose{--p-bg:#fbf3f5;--p-card:#fff;--p-brand:#b02f68;--p-sos:#d9440f}
+.p-sky{--p-bg:#eff5fa;--p-card:#fff;--p-brand:#1f6fb5;--p-sos:#d63227}.p-nightlight{--p-bg:#1a1730;--p-card:#3a3560;--p-brand:#ffc25e;--p-sos:#ff5c4d}.p-evergreen{--p-bg:#0f2420;--p-card:#2b4d44;--p-brand:#6eddb3;--p-sos:#ff6a57}
+.theme-status{font-size:13px!important;margin-top:14px!important}
+footer{color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:880px){
+.app{display:block}.sidebar{position:fixed;z-index:30;left:0;top:0;bottom:0;width:min(290px,84vw);height:100dvh;overflow-y:auto;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+body.menu-open .sidebar{transform:none;box-shadow:18px 0 50px #0006}
+.drawer-backdrop{display:block;position:fixed;inset:0;background:#0a14188c;z-index:29;opacity:0;pointer-events:none;transition:opacity .3s}body.menu-open .drawer-backdrop{opacity:1;pointer-events:auto}
+.menu-toggle{display:inline-grid;place-items:center;flex:0 0 auto}main{padding:20px clamp(15px,3vw,28px) 90px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0 14px;margin-bottom:14px}
+.grid.three{grid-template-columns:1fr 1fr}.card.hero{grid-template-columns:1fr}}
+@media(max-width:580px){
+.two,.three,.grid.three{grid-template-columns:minmax(0,1fr)}.title{font-size:26px}.sub{font-size:13px}.topactions .btn:first-child{display:none}
+.card{padding:18px}.chart-wrap{height:190px;gap:7px}.item{align-items:flex-start}.field input,.field select,.field textarea{font-size:16px}.beacon{width:176px;height:176px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+</head>
+<body data-theme="daylight" data-view="dashboard">
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#" data-go="dashboard"><span class="brandmark">S</span> SafeNet</a>
+  <div><div class="navlabel">Your application</div><nav class="nav" id="navigation">
+    <button class="active" data-go="dashboard">⌂ <span>Dashboard</span></button>
+    <button data-go="sos">! <span>SOS Emergency</span></button>
+    <button data-go="contacts">♡ <span>Emergency Contacts</span></button>
+    <button data-go="location">◎ <span>Live Location</span></button>
+    <button data-go="schedule">◷ <span>Safety Schedule</span></button>
+    <button data-go="assistant">✦ <span>AI Safety Assistant</span></button>
+    <button data-go="account">◉ <span>My Account</span></button>
+    <button data-go="settings">⚙ <span>Account Settings</span></button>
+  </nav></div>
+  <div class="sidebarbottom"><div class="userchip"><div class="avatar" id="side-avatar">U</div><div><strong id="side-name">My Account</strong><small class="muted" style="display:block">Personal safety space</small></div></div></div>
+</aside>
+<main>
+<header class="topbar"><div class="heading-group"><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><div><div class="eyebrow">Women's safety platform</div><h1 class="title" id="page-title">Dashboard</h1><p class="sub" id="page-sub">Your safety tools, all in one place.</p></div></div><div class="topactions"><button class="btn" data-go="account">My account</button><button class="btn primary" data-go="sos">SOS</button></div></header>
+
+<section class="view active" id="view-dashboard">
+ <article class="card hero"><div><span class="eyebrow">Your circle</span><h2>The people you'd call first, always one tap away.</h2><p>Add trusted contacts and plan check-ins so help is close when you need it.</p><div class="stats"><div><b id="dash-contact-count">0</b><span>trusted contacts</span></div><div><b id="dash-reminder-count">0</b><span>check-in reminders</span></div><div><b>Private</b><span>nothing shared automatically</span></div></div><div class="actions"><button class="btn primary" data-go="contacts">Add a contact</button><button class="btn" data-go="schedule">Plan a check-in</button><button class="btn" data-go="location">Check location</button></div></div>
+ <button class="circle" id="circle" data-go="contacts" aria-label="Your trusted circle. Open contacts"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><span class="you" id="circle-you">U</span><span id="circle-nodes"></span></button></article>
+ <div class="grid two" style="margin-top:16px">
+  <article class="card">
+   <div class="analytics-head"><div><span class="eyebrow">Weekly overview</span><h2 style="margin:4px 0">Safety activity</h2><p>Illustrative activity chart for the prototype.</p></div><span class="tag">This week</span></div>
+   <div class="chart-wrap" aria-label="Sample weekly safety activity bar chart">
+    <div class="bar-group"><div class="bar" style="height:42%"></div><span class="bar-label">Mon</span></div>
+    <div class="bar-group"><div class="bar" style="height:68%"></div><span class="bar-label">Tue</span></div>
+    <div class="bar-group"><div class="bar alt" style="height:54%"></div><span class="bar-label">Wed</span></div>
+    <div class="bar-group"><div class="bar" style="height:82%"></div><span class="bar-label">Thu</span></div>
+    <div class="bar-group"><div class="bar alt" style="height:61%"></div><span class="bar-label">Fri</span></div>
+    <div class="bar-group"><div class="bar" style="height:35%"></div><span class="bar-label">Sat</span></div>
+    <div class="bar-group"><div class="bar alt" style="height:73%"></div><span class="bar-label">Sun</span></div>
+   </div>
+   <div class="legend"><span><i class="dot"></i> Check-ins</span><span><i class="dot alt"></i> Planned activity</span></div>
+   <div class="chart-note">Sample values only — this chart is not connected to real tracking data.</div>
+  </article>
+  <article class="card">
+   <span class="eyebrow">Your setup</span><h2 style="margin:5px 0">Safety readiness</h2><p>Based on the information saved in this browser.</p>
+   <div class="metric-line"><div><strong>Trusted contacts</strong><div class="muted" style="font-size:12px">Contacts added</div></div><div class="metric-value" id="readiness-contacts">0</div></div>
+   <div class="progress"><i id="contacts-progress" style="width:0%"></i></div>
+   <div class="metric-line"><div><strong>Check-in reminders</strong><div class="muted" style="font-size:12px">Reminders created</div></div><div class="metric-value" id="readiness-reminders">0</div></div>
+   <div class="progress"><i id="reminders-progress" style="width:0%"></i></div>
+   <div class="notice" style="margin-bottom:0">This is a setup indicator, not a real safety score or emergency guarantee.</div>
+  </article>
+ </div>
+ <div class="grid two" style="margin-top:16px"><article class="card"><span class="tag">Quick action</span><h2 style="margin-top:12px">Emergency options</h2><p>Open the SOS screen to preview the emergency flow and view trusted contacts.</p><div class="actions"><button class="btn primary" data-go="sos">Open SOS</button></div></article><article class="card"><span class="tag warn">Getting started</span><h2 style="margin-top:12px">Set up your account</h2><p>Add your profile and trusted contacts to personalize this prototype.</p><div class="actions"><button class="btn" data-go="account">My profile</button><button class="btn" data-go="contacts">Add contacts</button></div></article></div>
+</section>
+
+<section class="view" id="view-sos">
+ <article class="card sosarea"><div class="eyebrow">Emergency assistance</div><h2>Emergency SOS</h2><p>Press and hold the button to preview the alert flow.</p><div class="beacon" id="beacon"><svg class="holdring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg><button class="sosbutton" id="sos-trigger" aria-label="SOS. Press and hold for 1.5 seconds">SOS</button></div><p class="muted">Hold for 1.5 seconds. Releasing early cancels.</p><p><strong>This prototype does not send calls, SMS, or alerts.</strong></p></article>
+ <div class="notice">If you are in immediate danger, contact local emergency services or a trusted person directly. Do not rely on this prototype for emergency response.</div>
+ <article class="card"><h3>Before an emergency</h3><p>• Add trusted contacts and verify their numbers.</p><p>• Any future alert feature should be tested only with consenting test accounts.</p><div class="actions"><button class="btn" data-go="contacts">Manage trusted contacts</button></div></article>
+</section>
+
+<section class="view" id="view-contacts">
+ <div class="grid two"><article class="card"><h2>Add a trusted contact</h2><form id="contact-form"><div class="field"><label>Full name</label><input name="name" required placeholder="Name"></div><div class="field"><label>Phone number</label><input name="phone" type="tel" required placeholder="Phone number"></div><div class="field"><label>Relationship</label><input name="relation" placeholder="Family, friend, guardian"></div><button class="btn primary">Save contact</button></form></article><article class="card"><h2>Contact privacy</h2><p>Contacts are stored in this browser only. They are not uploaded or sent alerts.</p><span class="tag">Local browser storage</span></article></div>
+ <article class="card" style="margin-top:16px"><h2>Your trusted contacts</h2><div class="list" id="contact-list"></div></article>
+</section>
+
+<section class="view" id="view-location">
+ <div class="grid two"><article class="card"><h2>Location status</h2><p>Allow location access to see yourself on the map. Tracking stays on this device.</p><div class="actions"><button class="btn primary" id="locate-btn">Show my location</button><button class="btn" id="track-btn">Start live tracking</button></div><div class="readout" id="readout"></div><p class="muted" id="location-result" style="margin-top:18px">Location has not been requested.</p></article><article class="card"><h2>Privacy controls</h2><p>Location sharing should require clear consent, show a visible sharing status, and include an easy stop-sharing control.</p><span class="tag warn" id="share-tag">Not sharing</span></article></div>
+ <div class="livemap"><div id="map"></div><div class="mapcontent" id="map-placeholder"><div><div class="pin">◎</div><h3>Your map appears here</h3><p>Press “Show my location” to begin.</p></div></div></div>
+</section>
+
+<section class="view" id="view-schedule">
+ <div class="grid two"><article class="card"><h2>New reminder</h2><form id="schedule-form"><div class="field"><label>Reminder title</label><input name="title" required placeholder="Reached college / Reached home"></div><div class="field"><label>Day</label><select name="day"><option>Every day</option><option>Weekdays</option><option>Weekends</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div class="field"><label>Time</label><input name="time" type="time" required></div><button class="btn primary">Save reminder</button></form></article><article class="card"><h2>Reminder information</h2><p>This prototype stores your reminder list. It does not trigger background notifications when the page is closed.</p><span class="tag warn">Demo only</span></article></div>
+ <article class="card" style="margin-top:16px"><h2>Your reminders</h2><div class="list" id="schedule-list"></div></article>
+</section>
+
+<section class="view" id="view-assistant">
+ <div class="notice">If you may be in immediate danger, contact local emergency services or a trusted person. This sample assistant is not monitored and cannot dispatch help.</div>
+ <article class="card"><h2>Safety chat</h2><p>Interface preview for general safety guidance.</p><div class="list" id="chat-log"><div class="item"><div><strong>SafeNet assistant</strong><small>Hello. I can demonstrate general safety guidance, but I cannot contact emergency services or verify your surroundings.</small></div></div></div><form id="chat-form"><div class="field"><label>Your message</label><input name="message" required placeholder="Type a question…"></div><button class="btn primary">Send message</button></form></article>
+</section>
+
+<section class="view" id="view-account">
+ <div class="grid two"><article class="card"><div class="profilehead"><div class="avatar" id="profile-avatar">U</div><div><h2>Personal profile</h2><p>Update your account information.</p></div></div><form id="profile-form"><div class="field"><label>Full name</label><input name="name" placeholder="Your name"></div><div class="field"><label>Email address</label><input name="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Phone number</label><input name="phone" type="tel" placeholder="Your phone number"></div><button class="btn primary">Save profile</button></form></article>
+ <article class="card"><h2>Account overview</h2><div class="list"><button class="item" data-go="settings"><span><strong>Account settings</strong><small>Privacy, notifications and security</small></span>›</button><button class="item" data-go="contacts"><span><strong>Emergency contacts</strong><small>Manage trusted people</small></span>›</button><button class="item" data-go="schedule"><span><strong>Safety schedule</strong><small>Manage check-in reminders</small></span>›</button></div></article></div>
+</section>
+
+<section class="view" id="view-settings">
+ <article class="card theme-card">
+  <div class="theme-heading"><div><span class="eyebrow">Personalize SafeNet</span><h2 style="margin:5px 0">Choose your theme</h2><p>The selected appearance applies to this app on desktop and mobile.</p></div><span class="tag">Appearance</span></div>
+  <div class="theme-options" role="group" aria-label="Choose application theme">
+   <button class="theme-option" type="button" data-theme-choice="daylight" aria-pressed="false"><span class="theme-preview p-daylight"><i></i><i></i><i></i></span><strong>Daylight</strong><small>Jade · calm</small></button>
+   <button class="theme-option" type="button" data-theme-choice="lilac" aria-pressed="false"><span class="theme-preview p-lilac"><i></i><i></i><i></i></span><strong>Lilac</strong><small>Violet · soft</small></button>
+   <button class="theme-option" type="button" data-theme-choice="rose" aria-pressed="false"><span class="theme-preview p-rose"><i></i><i></i><i></i></span><strong>Rose</strong><small>Berry · warm</small></button>
+   <button class="theme-option" type="button" data-theme-choice="sky" aria-pressed="false"><span class="theme-preview p-sky"><i></i><i></i><i></i></span><strong>Sky</strong><small>Blue · open</small></button>
+   <button class="theme-option" type="button" data-theme-choice="nightlight" aria-pressed="false"><span class="theme-preview p-nightlight"><i></i><i></i><i></i></span><strong>Nightlight</strong><small>Indigo · amber</small></button>
+   <button class="theme-option" type="button" data-theme-choice="evergreen" aria-pressed="false"><span class="theme-preview p-evergreen"><i></i><i></i><i></i></span><strong>Evergreen</strong><small>Forest · mint</small></button>
+   </div>
+  <p class="theme-status" id="theme-status" aria-live="polite">Daylight theme selected.</p>
+ </article>
+ <div class="grid two" style="margin-top:16px"><article class="card"><h2>Privacy & security</h2><div class="list"><div class="item"><div><strong>Location permission</strong><small>Request only when needed.</small></div><span class="tag">Ask first</span></div><div class="item"><div><strong>Profile visibility</strong><small>Production app should default to private.</small></div><span class="tag">Private</span></div><div class="item"><div><strong>Data storage</strong><small>Prototype data stays in this browser.</small></div><span class="tag">Local</span></div></div></article>
+ <article class="card"><h2>Notifications</h2><p>These are design placeholders and are not connected to a notification service.</p><div class="list"><div class="item"><strong>Safety reminders</strong><span class="tag warn">Not connected</span></div><div class="item"><strong>Account alerts</strong><span class="tag warn">Not connected</span></div><div class="item"><strong>Emergency notifications</strong><span class="tag warn">Not connected</span></div></div></article></div>
+ <div class="notice">Security note: there is no real login, password storage, cloud database, encryption, or account recovery in this front-end prototype. A secure backend is required before public use.</div>
+</section>
+<footer>SafeNet refreshed application · UI build 2.2 · Demo only. Do not rely on this prototype for emergency response.</footer>
+</main></div>
+<button class="fab" data-go="sos" aria-label="Open SOS">SOS</button>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const K={contacts:"safenet_contacts",schedule:"safenet_schedule",profile:"safenet_profile"};
+const titles={dashboard:["Dashboard","Your safety tools, all in one place."],sos:["SOS Emergency","A clear emergency screen with a demo-only alert flow."],contacts:["Emergency Contacts","Manage the people you trust."],location:["Live Location","Preview location access and privacy controls."],schedule:["Safety Schedule","Create check-in reminders for your routine."],assistant:["AI Safety Assistant","A chat interface preview for general safety guidance."],account:["My Account","Manage your profile and account information."],settings:["Account Settings","Privacy and preference controls."]};
+function read(k,d=[]){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+const THEME_KEY="safenet_theme";
+const validThemes=["daylight","lilac","rose","sky","nightlight","evergreen"];
+const legacyThemes={midnight:"nightlight",light:"daylight",ocean:"sky",forest:"evergreen"};
+function applyTheme(theme,announce=false){
+ const t=legacyThemes[theme]||theme,selected=validThemes.includes(t)?t:"daylight";
+ document.body.dataset.theme=selected;
+ localStorage.setItem(THEME_KEY,selected);
+ $$("[data-theme-choice]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.themeChoice===selected)));
+ const status=$("#theme-status");
+ if(status){const label=selected.charAt(0).toUpperCase()+selected.slice(1);status.textContent=label+" theme selected."}
+ document.documentElement.style.colorScheme=["nightlight","evergreen"].includes(selected)?"dark":"light";
+}
+$$("[data-theme-choice]").forEach(button=>button.addEventListener("click",()=>applyTheme(button.dataset.themeChoice,true)));
+function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function go(id){if(!titles[id])return;if(id==="location"&&map)setTimeout(()=>map.invalidateSize(),60);$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));$$("[data-go]").forEach(b=>b.classList.toggle("active",b.dataset.go===id));document.body.dataset.view=id;$("#page-title").textContent=titles[id][0];$("#page-sub").textContent=titles[id][1];history.replaceState(null,"","#"+id);window.scrollTo({top:0,behavior:"smooth"});if(id==="contacts")renderContacts();if(id==="schedule")renderSchedule()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
+function renderContacts(){const host=$("#contact-list"),a=read(K.contacts);host.innerHTML=a.length?a.map((c,i)=>`<div class="item"><div><strong>${esc(c.name)}</strong><small>${esc(c.relation)} · ${esc(c.phone)}</small></div><button class="btn danger" data-remove="${i}">Remove</button></div>`).join(""):'<div class="empty">No emergency contacts added yet.</div>';$$("[data-remove]").forEach(b=>b.onclick=()=>{let a=read(K.contacts);a.splice(+b.dataset.remove,1);save(K.contacts,a);renderContacts();refreshDashboard()})}
+$("#contact-form").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),a=read(K.contacts);a.push({name:f.get("name"),phone:f.get("phone"),relation:f.get("relation")});save(K.contacts,a);e.target.reset();renderContacts();refreshDashboard()};
+function renderSchedule(){let host=$("#schedule-list"),a=read(K.schedule);host.innerHTML=a.length?a.map((x,i)=>`<div class="item"><div><strong>${esc(x.title)}</strong><small>${esc(x.day)} · ${esc(x.time)}</small></div><button class="btn danger" data-del="${i}">Remove</button></div>`).join(""):'<div class="empty">No reminders scheduled.</div>';$$("[data-del]").forEach(b=>b.onclick=()=>{let a=read(K.schedule);a.splice(+b.dataset.del,1);save(K.schedule,a);renderSchedule();refreshDashboard()})}
+$("#schedule-form").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),a=read(K.schedule);a.push({title:f.get("title"),day:f.get("day"),time:f.get("time")});save(K.schedule,a);e.target.reset();renderSchedule();refreshDashboard()};
+$("#profile-form").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),p={name:f.get("name"),email:f.get("email"),phone:f.get("phone")};save(K.profile,p);updateProfile();alert("Profile saved on this device.")};
+function updateProfile(){let p=read(K.profile,{}),name=p.name||"My Account";$("#side-name").textContent=name;renderCircle();$("#side-avatar").textContent=(name[0]||"U").toUpperCase();$("#profile-avatar").textContent=(name[0]||"U").toUpperCase();for(let k of ["name","email","phone"])if($("#profile-form").elements[k])$("#profile-form").elements[k].value=p[k]||""}
+function refreshDashboard(){
+ const contacts=read(K.contacts).length, reminders=read(K.schedule).length;
+ $("#dash-contact-count").textContent=contacts;$("#dash-reminder-count").textContent=reminders;
+ $("#readiness-contacts").textContent=contacts;$("#readiness-reminders").textContent=reminders;
+ $("#contacts-progress").style.width=Math.min(contacts/3*100,100)+"%";
+ $("#reminders-progress").style.width=Math.min(reminders/3*100,100)+"%";
+ renderCircle();
+}
+function renderCircle(){
+ const host=$("#circle-nodes"),you=$("#circle-you");if(!host)return;
+ const name=(read(K.profile,{}).name||"You").trim();you.textContent=(name[0]||"Y").toUpperCase();
+ const c=read(K.contacts).slice(0,6),pos=(r,deg)=>{const a=deg*Math.PI/180;return `left:${50+r*Math.cos(a)}%;top:${50+r*Math.sin(a)}%`};
+ host.innerHTML=c.length?c.map((x,i)=>`<span class="node" title="${esc(x.name)}" style="${pos(i%2?33:48,-70+i*62)};animation-delay:${.7+i*.09}s">${esc((x.name||"?").trim()[0]||"?").toUpperCase()}</span>`).join(""):[-60,60,180].map((d,i)=>`<span class="node ghost" style="${pos(i==1?48:33,d)};animation-delay:${.7+i*.1}s">+</span>`).join("");
+}
+function sosActivate(){let c=read(K.contacts);if(!c.length){alert("Add a trusted contact first. This demo does not send alerts.");return}alert("DEMO MODE: no call, SMS or alert was sent to "+c.length+" trusted contact"+(c.length>1?"s":"")+". A verified backend and notification provider are required for a real SOS feature.")}
+(function(){const b=$("#sos-trigger"),w=$("#beacon");let t=null;
+ const stop=()=>{clearTimeout(t);t=null;w.classList.remove("holding")};
+ const start=()=>{if(t)return;w.classList.add("holding");t=setTimeout(()=>{stop();if(navigator.vibrate)navigator.vibrate(60);sosActivate()},1400)};
+ b.addEventListener("pointerdown",e=>{e.preventDefault();start()});
+ ["pointerup","pointerleave","pointercancel","blur","keyup"].forEach(ev=>b.addEventListener(ev,stop));
+ b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();start()}});
+ b.addEventListener("contextmenu",e=>e.preventDefault());})();
+var map=null,marker=null,accCircle=null,trail=null,watchId=null,pts=[];
+const brandColor=()=>getComputedStyle(document.body).getPropertyValue("--brand").trim()||"#1e7b63";
+function ensureMap(){const out=$("#location-result");if(map)return true;
+ if(!window.L){out.textContent="The map library could not load. Check your internet connection and reload.";return false}
+ $("#map-placeholder").hidden=true;map=L.map("map").setView([22.3,73.2],5);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
+ trail=L.polyline([],{weight:5,opacity:.85,color:brandColor()}).addTo(map);return true}
+function showFix(p,recenter){const c=p.coords,ll=[c.latitude,c.longitude],col=brandColor();
+ if(!marker){marker=L.circleMarker(ll,{radius:9,color:"#fff",weight:3,fillColor:col,fillOpacity:1}).addTo(map);accCircle=L.circle(ll,{radius:c.accuracy,color:col,weight:1,fillOpacity:.12}).addTo(map);map.setView(ll,17)}
+ else{marker.setLatLng(ll);accCircle.setLatLng(ll).setRadius(c.accuracy);if(recenter)map.panTo(ll)}
+ if(watchId!==null){pts.push(ll);trail.setLatLngs(pts)}
+ const kmh=c.speed==null?"–":(c.speed*3.6).toFixed(1)+" km/h";
+ $("#location-result").textContent=`${c.latitude.toFixed(5)}, ${c.longitude.toFixed(5)}`;
+ $("#readout").innerHTML=`<span>Accuracy <b>±${Math.round(c.accuracy)} m</b></span><span>Speed <b>${kmh}</b></span><span>Updated <b>${new Date(p.timestamp).toLocaleTimeString()}</b></span>`}
+function geoError(err){$("#location-result").textContent=err.code===1?"Location permission was denied. Allow it in your browser's site settings.":"Unable to get location. Turn on GPS or location services and try again."}
+const geoOpts={enableHighAccuracy:true,timeout:15000,maximumAge:0};
+$("#locate-btn").onclick=()=>{const out=$("#location-result");if(!navigator.geolocation){out.textContent="Location is not supported by this browser.";return}if(!ensureMap())return;out.textContent="Requesting location permission…";navigator.geolocation.getCurrentPosition(p=>showFix(p,true),geoError,geoOpts)};
+$("#track-btn").onclick=()=>{const btn=$("#track-btn"),tag=$("#share-tag"),out=$("#location-result");
+ if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;btn.textContent="Start live tracking";btn.classList.remove("danger");tag.textContent="Not sharing";tag.classList.add("warn");return}
+ if(!navigator.geolocation){out.textContent="Location is not supported by this browser.";return}if(!ensureMap())return;
+ pts=[];trail.setLatLngs([]);out.textContent="Waiting for GPS signal…";
+ watchId=navigator.geolocation.watchPosition(p=>showFix(p,true),e=>{geoError(e);if(e.code===1){navigator.geolocation.clearWatch(watchId);watchId=null;btn.textContent="Start live tracking";btn.classList.remove("danger")}},geoOpts);
+ btn.textContent="Stop tracking";btn.classList.add("danger");tag.textContent="Tracking on this device only";tag.classList.remove("warn")};
+$("#chat-form").onsubmit=e=>{e.preventDefault();let input=e.target.elements.message,v=input.value.trim();if(!v)return;$("#chat-log").insertAdjacentHTML("beforeend",`<div class="item"><div><strong>You</strong><small>${esc(v)}</small></div></div><div class="item"><div><strong>SafeNet assistant (demo)</strong><small>If you may be in immediate danger, move toward a safer populated place if possible and contact local emergency services or a trusted person. This demo cannot dispatch help.</small></div></div>`);input.value=""};
+
+const menuToggle=$("#menu-toggle"),drawerBackdrop=$("#drawer-backdrop");
+function closeMenu(){document.body.classList.remove("menu-open");menuToggle?.setAttribute("aria-expanded","false")}
+menuToggle?.addEventListener("click",()=>{const opened=document.body.classList.toggle("menu-open");menuToggle.setAttribute("aria-expanded",String(opened))});
+drawerBackdrop?.addEventListener("click",closeMenu);
+$$(".nav [data-go]").forEach(b=>b.addEventListener("click",closeMenu));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+
+applyTheme(localStorage.getItem(THEME_KEY)||"daylight");updateProfile();refreshDashboard();renderContacts();renderSchedule();const start=location.hash.slice(1);if(titles[start])go(start);
+</script>
+</body></html>
