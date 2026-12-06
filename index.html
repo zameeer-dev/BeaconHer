@@ -105,6 +105,14 @@ body[data-view=sos] .fab{display:none}
 .p-daylight{--p-bg:#f2f6f1;--p-card:#fff;--p-brand:#1e7b63;--p-sos:#d63227}.p-lilac{--p-bg:#f5f2fa;--p-card:#fff;--p-brand:#6f4fc4;--p-sos:#d63227}.p-rose{--p-bg:#fbf3f5;--p-card:#fff;--p-brand:#b02f68;--p-sos:#d9440f}
 .p-sky{--p-bg:#eff5fa;--p-card:#fff;--p-brand:#1f6fb5;--p-sos:#d63227}.p-nightlight{--p-bg:#1a1730;--p-card:#3a3560;--p-brand:#ffc25e;--p-sos:#ff5c4d}.p-evergreen{--p-bg:#0f2420;--p-card:#2b4d44;--p-brand:#6eddb3;--p-sos:#ff6a57}
 .theme-status{font-size:13px!important;margin-top:14px!important}
+.sos-panel{margin-top:20px;text-align:left;padding:18px;border-radius:16px;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--sos) 45%,var(--line));display:grid;gap:12px}
+.sos-panel[hidden],.checkin-banner[hidden]{display:none}
+.sos-panel h3{margin:0;color:var(--sos)}
+.btn.sos-active{background:var(--sos);border-color:var(--sos);color:var(--sos-ink);animation:sirenPulse 1s ease-in-out infinite}
+@keyframes sirenPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.checkin-banner{margin-bottom:16px;padding:16px 18px;border-radius:16px;background:var(--warn-soft);border:1.5px solid var(--warn);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.quick-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bar.zero{min-height:6px;opacity:.32}
 footer{color:var(--muted);font-size:12px;margin-top:30px}
 @media(max-width:880px){
 .app{display:block}.sidebar{position:fixed;z-index:30;left:0;top:0;bottom:0;width:min(290px,84vw);height:100dvh;overflow-y:auto;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -146,18 +154,10 @@ body.menu-open .sidebar{transform:none;box-shadow:18px 0 50px #0006}
  <button class="circle" id="circle" data-go="contacts" aria-label="Your trusted circle. Open contacts"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><span class="you" id="circle-you">U</span><span id="circle-nodes"></span></button></article>
  <div class="grid two" style="margin-top:16px">
   <article class="card">
-   <div class="analytics-head"><div><span class="eyebrow">Weekly overview</span><h2 style="margin:4px 0">Safety activity</h2><p>Illustrative activity chart for the prototype.</p></div><span class="tag">This week</span></div>
-   <div class="chart-wrap" aria-label="Sample weekly safety activity bar chart">
-    <div class="bar-group"><div class="bar" style="height:42%"></div><span class="bar-label">Mon</span></div>
-    <div class="bar-group"><div class="bar" style="height:68%"></div><span class="bar-label">Tue</span></div>
-    <div class="bar-group"><div class="bar alt" style="height:54%"></div><span class="bar-label">Wed</span></div>
-    <div class="bar-group"><div class="bar" style="height:82%"></div><span class="bar-label">Thu</span></div>
-    <div class="bar-group"><div class="bar alt" style="height:61%"></div><span class="bar-label">Fri</span></div>
-    <div class="bar-group"><div class="bar" style="height:35%"></div><span class="bar-label">Sat</span></div>
-    <div class="bar-group"><div class="bar alt" style="height:73%"></div><span class="bar-label">Sun</span></div>
-   </div>
-   <div class="legend"><span><i class="dot"></i> Check-ins</span><span><i class="dot alt"></i> Planned activity</span></div>
-   <div class="chart-note">Sample values only — this chart is not connected to real tracking data.</div>
+   <div class="analytics-head"><div><span class="eyebrow">Weekly overview</span><h2 style="margin:4px 0">Safety activity</h2><p>Your check-ins and safety actions for this week.</p></div><span class="tag">This week</span></div>
+   <div class="chart-wrap" id="weekly-chart" aria-label="Weekly safety activity bar chart"></div>
+   <div class="legend"><span><i class="dot"></i> Check-ins</span><span><i class="dot alt"></i> Safety actions</span></div>
+   <div class="chart-note" id="chart-note">Tracked locally in this browser for the current week.</div>
   </article>
   <article class="card">
    <span class="eyebrow">Your setup</span><h2 style="margin:5px 0">Safety readiness</h2><p>Based on the information saved in this browser.</p>
@@ -172,9 +172,24 @@ body.menu-open .sidebar{transform:none;box-shadow:18px 0 50px #0006}
 </section>
 
 <section class="view" id="view-sos">
- <article class="card sosarea"><div class="eyebrow">Emergency assistance</div><h2>Emergency SOS</h2><p>Press and hold the button to preview the alert flow.</p><div class="beacon" id="beacon"><svg class="holdring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg><button class="sosbutton" id="sos-trigger" aria-label="SOS. Press and hold for 1.5 seconds">SOS</button></div><p class="muted">Hold for 1.5 seconds. Releasing early cancels.</p><p><strong>This prototype does not send calls, SMS, or alerts.</strong></p></article>
- <div class="notice">If you are in immediate danger, contact local emergency services or a trusted person directly. Do not rely on this prototype for emergency response.</div>
- <article class="card"><h3>Before an emergency</h3><p>• Add trusted contacts and verify their numbers.</p><p>• Any future alert feature should be tested only with consenting test accounts.</p><div class="actions"><button class="btn" data-go="contacts">Manage trusted contacts</button></div></article>
+ <article class="card sosarea"><div class="eyebrow">Emergency assistance</div><h2>Emergency SOS</h2><p>Press and hold the button to open emergency actions with your live location.</p><div class="beacon" id="beacon"><svg class="holdring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg><button class="sosbutton" id="sos-trigger" aria-label="SOS. Press and hold for 1.4 seconds">SOS</button></div><p class="muted">Hold for 1.4 seconds. Releasing early cancels.</p>
+  <div class="actions" style="justify-content:center"><button class="btn" type="button" id="sos-preview-btn">Open SOS actions</button><button class="btn danger" type="button" id="sos-siren-quick">Sound alarm siren</button></div>
+  <div class="sos-panel" id="sos-panel" hidden>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>SOS Emergency Actions</h3><button class="btn" type="button" id="sos-dismiss-btn">Dismiss</button></div>
+   <p id="sos-status" class="muted" style="margin:0">Preparing emergency message and location…</p>
+   <div class="actions" style="margin-top:4px">
+    <a class="btn primary" id="sos-call-112" href="tel:112">Call 112 (Emergency)</a>
+    <a class="btn" id="sos-call-contact" href="tel:112" hidden>Call contact</a>
+    <a class="btn" id="sos-sms-link" href="sms:?body=SOS">Send SMS alert</a>
+    <a class="btn" id="sos-wa-link" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp alert</a>
+    <button class="btn" type="button" id="sos-copy-btn">Copy SOS &amp; map link</button>
+    <button class="btn danger" type="button" id="sos-siren-btn">Sound alarm siren</button>
+   </div>
+   <small class="muted">Calls, SMS, and WhatsApp open your phone's apps pre-filled with your location. Automatic background alerts will be added in Phase 3.</small>
+  </div>
+ </article>
+ <div class="notice">If you are in immediate danger, call local emergency services (112 / 911) directly. Do not rely solely on a web app when mobile data or GPS may be unavailable.</div>
+ <article class="card"><h3>Before an emergency</h3><p>• Add trusted contacts with country codes (e.g. +91...) so SMS and WhatsApp links work in one tap.</p><p>• Test location permission once so your browser remembers it.</p><div class="actions"><button class="btn" data-go="contacts">Manage trusted contacts</button></div></article>
 </section>
 
 <section class="view" id="view-contacts">
@@ -183,18 +198,36 @@ body.menu-open .sidebar{transform:none;box-shadow:18px 0 50px #0006}
 </section>
 
 <section class="view" id="view-location">
- <div class="grid two"><article class="card"><h2>Location status</h2><p>Allow location access to see yourself on the map. Tracking stays on this device.</p><div class="actions"><button class="btn primary" id="locate-btn">Show my location</button><button class="btn" id="track-btn">Start live tracking</button></div><div class="readout" id="readout"></div><p class="muted" id="location-result" style="margin-top:18px">Location has not been requested.</p></article><article class="card"><h2>Privacy controls</h2><p>Location sharing should require clear consent, show a visible sharing status, and include an easy stop-sharing control.</p><span class="tag warn" id="share-tag">Not sharing</span></article></div>
+ <div class="grid two"><article class="card"><h2>Location status</h2><p>Allow location access to see yourself on the map and share your coordinates.</p><div class="actions"><button class="btn primary" id="locate-btn">Show my location</button><button class="btn" id="track-btn">Start live tracking</button><button class="btn" id="share-loc-btn">Share map link</button><button class="btn" id="copy-loc-btn">Copy link</button></div><div class="readout" id="readout"></div><p class="muted" id="location-result" style="margin-top:18px">Location has not been requested.</p></article><article class="card"><h2>Privacy controls</h2><p>Your coordinates stay on this device unless you choose to share a link via WhatsApp, SMS, or your device's share menu.</p><span class="tag warn" id="share-tag">Not sharing</span></article></div>
  <div class="livemap"><div id="map"></div><div class="mapcontent" id="map-placeholder"><div><div class="pin">◎</div><h3>Your map appears here</h3><p>Press “Show my location” to begin.</p></div></div></div>
 </section>
 
 <section class="view" id="view-schedule">
- <div class="grid two"><article class="card"><h2>New reminder</h2><form id="schedule-form"><div class="field"><label>Reminder title</label><input name="title" required placeholder="Reached college / Reached home"></div><div class="field"><label>Day</label><select name="day"><option>Every day</option><option>Weekdays</option><option>Weekends</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div class="field"><label>Time</label><input name="time" type="time" required></div><button class="btn primary">Save reminder</button></form></article><article class="card"><h2>Reminder information</h2><p>This prototype stores your reminder list. It does not trigger background notifications when the page is closed.</p><span class="tag warn">Demo only</span></article></div>
+ <div class="checkin-banner" id="checkin-alert" hidden>
+  <div><strong id="checkin-alert-title">Check-in due!</strong><div class="muted" id="checkin-alert-sub">Confirm you are safe or open SOS.</div></div>
+  <div class="actions" style="margin-top:0"><button class="btn primary" type="button" id="checkin-safe-btn">I'm Safe ✓</button><button class="btn danger" type="button" data-go="sos">Open SOS</button></div>
+ </div>
+ <div class="grid two"><article class="card"><h2>New reminder</h2><form id="schedule-form"><div class="field"><label>Reminder title</label><input name="title" required placeholder="Reached college / Reached home"></div><div class="field"><label>Day</label><select name="day"><option>Every day</option><option>Weekdays</option><option>Weekends</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div class="field"><label>Time</label><input name="time" type="time" required></div><button class="btn primary">Save reminder</button></form></article>
+ <article class="card"><h2>Check-in &amp; notifications</h2><p>Enable browser notifications to get reminded while this tab is open, or start a quick countdown timer.</p>
+  <div class="actions"><button class="btn primary" type="button" id="notif-btn">Enable notifications</button><span class="tag warn" id="notif-status">Not enabled</span></div>
+  <div style="margin-top:16px"><strong>Quick check-in timer</strong><div class="quick-pills"><button class="btn" type="button" data-timer="1">1 min (test)</button><button class="btn" type="button" data-timer="15">15 min</button><button class="btn" type="button" data-timer="30">30 min</button><button class="btn" type="button" id="timer-cancel-btn" hidden>Cancel</button></div><p class="muted" id="timer-status" style="margin-top:10px">No active countdown timer.</p></div>
+  <div class="actions"><button class="btn" type="button" id="manual-checkin-btn">Log "I'm Safe" check-in now</button></div>
+ </article></div>
  <article class="card" style="margin-top:16px"><h2>Your reminders</h2><div class="list" id="schedule-list"></div></article>
 </section>
 
 <section class="view" id="view-assistant">
- <div class="notice">If you may be in immediate danger, contact local emergency services or a trusted person. This sample assistant is not monitored and cannot dispatch help.</div>
- <article class="card"><h2>Safety chat</h2><p>Interface preview for general safety guidance.</p><div class="list" id="chat-log"><div class="item"><div><strong>SafeNet assistant</strong><small>Hello. I can demonstrate general safety guidance, but I cannot contact emergency services or verify your surroundings.</small></div></div></div><form id="chat-form"><div class="field"><label>Your message</label><input name="message" required placeholder="Type a question…"></div><button class="btn primary">Send message</button></form></article>
+ <div class="notice">If you may be in immediate danger, contact local emergency services (112 / 911) or a trusted person. Offline guidance is shown below (live AI connects in Phase 3).</div>
+ <article class="card"><h2>Safety chat</h2><p>Ask for safety tips, emergency helpline guidance, or how to use SafeNet features.</p>
+  <div class="quick-pills" id="assistant-prompts">
+   <button class="btn" type="button" data-prompt="What are the emergency helpline numbers?">Emergency numbers</button>
+   <button class="btn" type="button" data-prompt="Tips for walking alone at night">Walking alone</button>
+   <button class="btn" type="button" data-prompt="Cab and ride safety tips">Cab / ride safety</button>
+   <button class="btn" type="button" data-prompt="Someone is following me, what should I do?">Being followed</button>
+  </div>
+  <div class="list" id="chat-log"><div class="item"><div><strong>SafeNet safety guide</strong><small>Ask a safety question or tap a quick topic above. (Live Gemini AI will be connected in Phase 3.)</small></div></div></div>
+  <form id="chat-form"><div class="field"><label>Your message</label><input name="message" required placeholder="Type a safety question…"></div><button class="btn primary">Send message</button></form>
+ </article>
 </section>
 
 <section class="view" id="view-account">
@@ -216,7 +249,7 @@ body.menu-open .sidebar{transform:none;box-shadow:18px 0 50px #0006}
   <p class="theme-status" id="theme-status" aria-live="polite">Daylight theme selected.</p>
  </article>
  <div class="grid two" style="margin-top:16px"><article class="card"><h2>Privacy & security</h2><div class="list"><div class="item"><div><strong>Location permission</strong><small>Request only when needed.</small></div><span class="tag">Ask first</span></div><div class="item"><div><strong>Profile visibility</strong><small>Production app should default to private.</small></div><span class="tag">Private</span></div><div class="item"><div><strong>Data storage</strong><small>Prototype data stays in this browser.</small></div><span class="tag">Local</span></div></div></article>
- <article class="card"><h2>Notifications</h2><p>These are design placeholders and are not connected to a notification service.</p><div class="list"><div class="item"><strong>Safety reminders</strong><span class="tag warn">Not connected</span></div><div class="item"><strong>Account alerts</strong><span class="tag warn">Not connected</span></div><div class="item"><strong>Emergency notifications</strong><span class="tag warn">Not connected</span></div></div></article></div>
+ <article class="card"><h2>Notifications</h2><p>Browser check-in notifications work while this tab is open. Push alerts when closed require Phase 2–4.</p><div class="list"><div class="item"><strong>Safety reminders</strong><span class="tag warn" id="settings-notif-tag">Not enabled</span></div><div class="item"><strong>Account alerts</strong><span class="tag warn">Phase 2 (Supabase)</span></div><div class="item"><strong>Background SOS alerts</strong><span class="tag warn">Phase 3 (Worker)</span></div></div></article></div>
  <div class="notice">Security note: there is no real login, password storage, cloud database, encryption, or account recovery in this front-end prototype. A secure backend is required before public use.</div>
 </section>
 <footer>SafeNet refreshed application · UI build 2.2 · Demo only. Do not rely on this prototype for emergency response.</footer>
@@ -225,14 +258,23 @@ body.menu-open .sidebar{transform:none;box-shadow:18px 0 50px #0006}
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const K={contacts:"safenet_contacts",schedule:"safenet_schedule",profile:"safenet_profile"};
-const titles={dashboard:["Dashboard","Your safety tools, all in one place."],sos:["SOS Emergency","A clear emergency screen with a demo-only alert flow."],contacts:["Emergency Contacts","Manage the people you trust."],location:["Live Location","Preview location access and privacy controls."],schedule:["Safety Schedule","Create check-in reminders for your routine."],assistant:["AI Safety Assistant","A chat interface preview for general safety guidance."],account:["My Account","Manage your profile and account information."],settings:["Account Settings","Privacy and preference controls."]};
+const K={contacts:"safenet_contacts",schedule:"safenet_schedule",profile:"safenet_profile",activity:"safenet_activity"};
+const titles={
+ dashboard:["Dashboard","Your safety tools, all in one place."],
+ sos:["SOS Emergency","Hold SOS for instant call, SMS, WhatsApp, and siren actions."],
+ contacts:["Emergency Contacts","Manage the people you trust."],
+ location:["Live Location","View your GPS position and share a live map link."],
+ schedule:["Safety Schedule","Schedule check-in reminders and countdown timers."],
+ assistant:["AI Safety Assistant","Safety tips and emergency guidance (AI connects in Phase 3)."],
+ account:["My Account","Manage your profile and account information."],
+ settings:["Account Settings","Privacy and preference controls."]
+};
 function read(k,d=[]){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 const THEME_KEY="safenet_theme";
 const validThemes=["daylight","lilac","rose","sky","nightlight","evergreen"];
 const legacyThemes={midnight:"nightlight",light:"daylight",ocean:"sky",forest:"evergreen"};
-function applyTheme(theme,announce=false){
+function applyTheme(theme){
  const t=legacyThemes[theme]||theme,selected=validThemes.includes(t)?t:"daylight";
  document.body.dataset.theme=selected;
  localStorage.setItem(THEME_KEY,selected);
@@ -241,16 +283,95 @@ function applyTheme(theme,announce=false){
  if(status){const label=selected.charAt(0).toUpperCase()+selected.slice(1);status.textContent=label+" theme selected."}
  document.documentElement.style.colorScheme=["nightlight","evergreen"].includes(selected)?"dark":"light";
 }
-$$("[data-theme-choice]").forEach(button=>button.addEventListener("click",()=>applyTheme(button.dataset.themeChoice,true)));
+$$("[data-theme-choice]").forEach(button=>button.addEventListener("click",()=>applyTheme(button.dataset.themeChoice)));
 function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function go(id){if(!titles[id])return;if(id==="location"&&map)setTimeout(()=>map.invalidateSize(),60);$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));$$("[data-go]").forEach(b=>b.classList.toggle("active",b.dataset.go===id));document.body.dataset.view=id;$("#page-title").textContent=titles[id][0];$("#page-sub").textContent=titles[id][1];history.replaceState(null,"","#"+id);window.scrollTo({top:0,behavior:"smooth"});if(id==="contacts")renderContacts();if(id==="schedule")renderSchedule()}
+
+function localDateKey(d=new Date()){
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function logActivity(kind="actions"){
+ const data=read(K.activity,{});
+ const key=localDateKey();
+ if(!data[key])data[key]={checkins:0,actions:0};
+ data[key][kind]=(data[key][kind]||0)+1;
+ save(K.activity,data);
+ renderWeeklyChart();
+}
+function renderWeeklyChart(){
+ const host=$("#weekly-chart");if(!host)return;
+ const data=read(K.activity,{});
+ const now=new Date(),dayIdx=(now.getDay()+6)%7; // Monday=0..Sunday=6
+ const monday=new Date(now);monday.setDate(now.getDate()-dayIdx);
+ const labels=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+ const days=labels.map((label,i)=>{
+  const d=new Date(monday);d.setDate(monday.getDate()+i);
+  const entry=data[localDateKey(d)]||{checkins:0,actions:0};
+  return {label,checkins:entry.checkins||0,actions:entry.actions||0,total:(entry.checkins||0)+(entry.actions||0)};
+ });
+ const maxVal=Math.max(1,...days.map(x=>x.total));
+ host.innerHTML=days.map(x=>{
+  const pct=x.total?Math.max(12,Math.round((x.total/maxVal)*100)):6;
+  const cls=x.total===0?"bar zero":(x.checkins>=x.actions?"bar":"bar alt");
+  return `<div class="bar-group" title="${x.label}: ${x.checkins} check-ins, ${x.actions} safety actions"><div class="${cls}" style="height:${pct}%"></div><span class="bar-label">${x.label}</span></div>`;
+ }).join("");
+ const weekTotal=days.reduce((s,x)=>s+x.total,0);
+ const note=$("#chart-note");
+ if(note)note.textContent=weekTotal?`${weekTotal} recorded safety event${weekTotal===1?"":"s"} this week (stored locally in this browser).`:"No safety events logged yet this week — add a contact, share location, or log a check-in.";
+}
+
+function go(id){
+ if(!titles[id])return;
+ if(id==="location"&&map)setTimeout(()=>map.invalidateSize(),60);
+ $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
+ $$("[data-go]").forEach(b=>b.classList.toggle("active",b.dataset.go===id));
+ document.body.dataset.view=id;
+ $("#page-title").textContent=titles[id][0];
+ $("#page-sub").textContent=titles[id][1];
+ history.replaceState(null,"","#"+id);
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="contacts")renderContacts();
+ if(id==="schedule")renderSchedule();
+}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
-function renderContacts(){const host=$("#contact-list"),a=read(K.contacts);host.innerHTML=a.length?a.map((c,i)=>`<div class="item"><div><strong>${esc(c.name)}</strong><small>${esc(c.relation)} · ${esc(c.phone)}</small></div><button class="btn danger" data-remove="${i}">Remove</button></div>`).join(""):'<div class="empty">No emergency contacts added yet.</div>';$$("[data-remove]").forEach(b=>b.onclick=()=>{let a=read(K.contacts);a.splice(+b.dataset.remove,1);save(K.contacts,a);renderContacts();refreshDashboard()})}
-$("#contact-form").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),a=read(K.contacts);a.push({name:f.get("name"),phone:f.get("phone"),relation:f.get("relation")});save(K.contacts,a);e.target.reset();renderContacts();refreshDashboard()};
-function renderSchedule(){let host=$("#schedule-list"),a=read(K.schedule);host.innerHTML=a.length?a.map((x,i)=>`<div class="item"><div><strong>${esc(x.title)}</strong><small>${esc(x.day)} · ${esc(x.time)}</small></div><button class="btn danger" data-del="${i}">Remove</button></div>`).join(""):'<div class="empty">No reminders scheduled.</div>';$$("[data-del]").forEach(b=>b.onclick=()=>{let a=read(K.schedule);a.splice(+b.dataset.del,1);save(K.schedule,a);renderSchedule();refreshDashboard()})}
-$("#schedule-form").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),a=read(K.schedule);a.push({title:f.get("title"),day:f.get("day"),time:f.get("time")});save(K.schedule,a);e.target.reset();renderSchedule();refreshDashboard()};
-$("#profile-form").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),p={name:f.get("name"),email:f.get("email"),phone:f.get("phone")};save(K.profile,p);updateProfile();alert("Profile saved on this device.")};
-function updateProfile(){let p=read(K.profile,{}),name=p.name||"My Account";$("#side-name").textContent=name;renderCircle();$("#side-avatar").textContent=(name[0]||"U").toUpperCase();$("#profile-avatar").textContent=(name[0]||"U").toUpperCase();for(let k of ["name","email","phone"])if($("#profile-form").elements[k])$("#profile-form").elements[k].value=p[k]||""}
+
+function renderContacts(){
+ const host=$("#contact-list"),a=read(K.contacts);
+ host.innerHTML=a.length?a.map((c,i)=>`<div class="item"><div><strong>${esc(c.name)}</strong><small>${esc(c.relation||"Trusted contact")} · ${esc(c.phone)}</small></div><button class="btn danger" data-remove="${i}">Remove</button></div>`).join(""):'<div class="empty">No emergency contacts added yet.</div>';
+ $$("[data-remove]").forEach(b=>b.onclick=()=>{let a=read(K.contacts);a.splice(+b.dataset.remove,1);save(K.contacts,a);renderContacts();refreshDashboard()});
+}
+$("#contact-form").onsubmit=e=>{
+ e.preventDefault();let f=new FormData(e.target),a=read(K.contacts);
+ a.push({name:f.get("name").trim(),phone:f.get("phone").trim(),relation:(f.get("relation")||"").trim()});
+ save(K.contacts,a);e.target.reset();renderContacts();refreshDashboard();logActivity("actions");
+};
+
+function renderSchedule(){
+ let host=$("#schedule-list"),a=read(K.schedule);
+ host.innerHTML=a.length?a.map((x,i)=>`<div class="item"><div><strong>${esc(x.title)}</strong><small>${esc(x.day)} · ${esc(x.time)}</small></div><button class="btn danger" data-del="${i}">Remove</button></div>`).join(""):'<div class="empty">No reminders scheduled.</div>';
+ $$("[data-del]").forEach(b=>b.onclick=()=>{let a=read(K.schedule);a.splice(+b.dataset.del,1);save(K.schedule,a);renderSchedule();refreshDashboard()});
+}
+$("#schedule-form").onsubmit=e=>{
+ e.preventDefault();let f=new FormData(e.target),a=read(K.schedule);
+ a.push({title:f.get("title").trim(),day:f.get("day"),time:f.get("time")});
+ save(K.schedule,a);e.target.reset();renderSchedule();refreshDashboard();logActivity("actions");
+};
+
+$("#profile-form").onsubmit=e=>{
+ e.preventDefault();let f=new FormData(e.target),p={name:f.get("name").trim(),email:f.get("email").trim(),phone:f.get("phone").trim()};
+ save(K.profile,p);updateProfile();logActivity("actions");alert("Profile saved on this device.");
+};
+function profileInitial(){
+ const name=(read(K.profile,{}).name||"").trim();
+ return (name?name[0]:"U").toUpperCase();
+}
+function updateProfile(){
+ let p=read(K.profile,{}),name=p.name||"My Account",init=profileInitial();
+ $("#side-name").textContent=name;
+ $("#side-avatar").textContent=init;
+ $("#profile-avatar").textContent=init;
+ renderCircle();
+ for(let k of ["name","email","phone"])if($("#profile-form").elements[k])$("#profile-form").elements[k].value=p[k]||"";
+}
 function refreshDashboard(){
  const contacts=read(K.contacts).length, reminders=read(K.schedule).length;
  $("#dash-contact-count").textContent=contacts;$("#dash-reminder-count").textContent=reminders;
@@ -258,45 +379,264 @@ function refreshDashboard(){
  $("#contacts-progress").style.width=Math.min(contacts/3*100,100)+"%";
  $("#reminders-progress").style.width=Math.min(reminders/3*100,100)+"%";
  renderCircle();
+ renderWeeklyChart();
 }
 function renderCircle(){
  const host=$("#circle-nodes"),you=$("#circle-you");if(!host)return;
- const name=(read(K.profile,{}).name||"You").trim();you.textContent=(name[0]||"Y").toUpperCase();
+ you.textContent=profileInitial();
  const c=read(K.contacts).slice(0,6),pos=(r,deg)=>{const a=deg*Math.PI/180;return `left:${50+r*Math.cos(a)}%;top:${50+r*Math.sin(a)}%`};
  host.innerHTML=c.length?c.map((x,i)=>`<span class="node" title="${esc(x.name)}" style="${pos(i%2?33:48,-70+i*62)};animation-delay:${.7+i*.09}s">${esc((x.name||"?").trim()[0]||"?").toUpperCase()}</span>`).join(""):[-60,60,180].map((d,i)=>`<span class="node ghost" style="${pos(i==1?48:33,d)};animation-delay:${.7+i*.1}s">+</span>`).join("");
 }
-function sosActivate(){let c=read(K.contacts);if(!c.length){alert("Add a trusted contact first. This demo does not send alerts.");return}alert("DEMO MODE: no call, SMS or alert was sent to "+c.length+" trusted contact"+(c.length>1?"s":"")+". A verified backend and notification provider are required for a real SOS feature.")}
+
+/* --- Web Audio Deterrent Siren --- */
+let sirenCtx=null,sirenOsc=null,sirenTimer=null,sirenOn=false;
+function updateSirenButtons(){
+ [$("#sos-siren-btn"),$("#sos-siren-quick")].forEach(btn=>{
+  if(!btn)return;
+  btn.textContent=sirenOn?"Stop alarm siren":"Sound alarm siren";
+  btn.classList.toggle("sos-active",sirenOn);
+ });
+}
+function stopSiren(){
+ clearInterval(sirenTimer);sirenTimer=null;
+ try{sirenOsc?.stop()}catch{}
+ try{sirenCtx?.close()}catch{}
+ sirenOsc=null;sirenCtx=null;sirenOn=false;updateSirenButtons();
+}
+function toggleSiren(){
+ if(sirenOn){stopSiren();return}
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){alert("Audio siren is not supported in this browser.");return}
+ sirenCtx=new AC();
+ if(sirenCtx.state==="suspended")sirenCtx.resume();
+ sirenOsc=sirenCtx.createOscillator();
+ const gain=sirenCtx.createGain();
+ sirenOsc.type="sawtooth";
+ sirenOsc.frequency.value=880;
+ gain.gain.value=0.3;
+ sirenOsc.connect(gain);gain.connect(sirenCtx.destination);
+ sirenOsc.start();
+ let hi=true;
+ sirenTimer=setInterval(()=>{if(sirenOsc&&sirenCtx)sirenOsc.frequency.setValueAtTime(hi?1240:760,sirenCtx.currentTime);hi=!hi},320);
+ sirenOn=true;updateSirenButtons();
+}
+
+/* --- Live Location & Sharing --- */
+var map=null,marker=null,accCircle=null,trail=null,watchId=null,pts=[],lastFix=null;
+const brandColor=()=>getComputedStyle(document.body).getPropertyValue("--brand").trim()||"#1e7b63";
+const mapsUrl=(lat,lng)=>`https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+function ensureMap(){
+ const out=$("#location-result");if(map)return true;
+ if(!window.L){out.textContent="The map library could not load. Check your internet connection and reload.";return false}
+ $("#map-placeholder").hidden=true;map=L.map("map").setView([22.3,73.2],5);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
+ trail=L.polyline([],{weight:5,opacity:.85,color:brandColor()}).addTo(map);return true;
+}
+function showFix(p,recenter){
+ lastFix=p;
+ const c=p.coords,ll=[c.latitude,c.longitude],col=brandColor();
+ if(ensureMap()){
+  if(!marker){marker=L.circleMarker(ll,{radius:9,color:"#fff",weight:3,fillColor:col,fillOpacity:1}).addTo(map);accCircle=L.circle(ll,{radius:c.accuracy,color:col,weight:1,fillOpacity:.12}).addTo(map);map.setView(ll,17)}
+  else{marker.setLatLng(ll);accCircle.setLatLng(ll).setRadius(c.accuracy);if(recenter)map.panTo(ll)}
+  if(watchId!==null){pts.push(ll);trail.setLatLngs(pts)}
+ }
+ const kmh=c.speed==null?"–":(c.speed*3.6).toFixed(1)+" km/h";
+ $("#location-result").textContent=`${c.latitude.toFixed(5)}, ${c.longitude.toFixed(5)}`;
+ $("#readout").innerHTML=`<span>Accuracy <b>±${Math.round(c.accuracy)} m</b></span><span>Speed <b>${kmh}</b></span><span>Updated <b>${new Date(p.timestamp).toLocaleTimeString()}</b></span>`;
+}
+function geoError(err){
+ $("#location-result").textContent=err.code===1?"Location permission was denied. Allow it in your browser's site settings.":"Unable to get location. Turn on GPS or location services and try again.";
+}
+function resetTrackUI(){
+ const btn=$("#track-btn"),tag=$("#share-tag");
+ if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}
+ btn.textContent="Start live tracking";btn.classList.remove("danger");
+ tag.textContent="Not sharing";tag.classList.add("warn");
+}
+const geoOpts={enableHighAccuracy:true,timeout:15000,maximumAge:0};
+$("#locate-btn").onclick=()=>{
+ const out=$("#location-result");
+ if(!navigator.geolocation){out.textContent="Location is not supported by this browser.";return}
+ if(!ensureMap())return;
+ out.textContent="Requesting location permission…";
+ navigator.geolocation.getCurrentPosition(p=>{showFix(p,true);logActivity("actions")},geoError,geoOpts);
+};
+$("#track-btn").onclick=()=>{
+ const btn=$("#track-btn"),tag=$("#share-tag"),out=$("#location-result");
+ if(watchId!==null){resetTrackUI();return}
+ if(!navigator.geolocation){out.textContent="Location is not supported by this browser.";return}
+ if(!ensureMap())return;
+ pts=[];trail.setLatLngs([]);out.textContent="Waiting for GPS signal…";
+ watchId=navigator.geolocation.watchPosition(p=>showFix(p,true),e=>{geoError(e);if(e.code===1)resetTrackUI()},geoOpts);
+ btn.textContent="Stop tracking";btn.classList.add("danger");tag.textContent="Tracking on this device only";tag.classList.remove("warn");
+ logActivity("actions");
+};
+function getFreshPosition(timeoutMs=5000){
+ return new Promise(resolve=>{
+  if(!navigator.geolocation){resolve(lastFix);return}
+  let done=false;
+  const finish=p=>{if(!done){done=true;resolve(p)}};
+  const timer=setTimeout(()=>finish(lastFix),timeoutMs);
+  navigator.geolocation.getCurrentPosition(p=>{clearTimeout(timer);showFix(p,false);finish(p)},()=>{clearTimeout(timer);finish(lastFix)},{enableHighAccuracy:true,timeout:timeoutMs,maximumAge:30000});
+ });
+}
+async function copyText(text){
+ if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true}
+ const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+ const ok=document.execCommand("copy");ta.remove();return ok;
+}
+$("#copy-loc-btn").onclick=async()=>{
+ const p=lastFix||await getFreshPosition(5000);
+ if(!p){$("#location-result").textContent="Unable to get location yet. Press 'Show my location' and allow GPS.";return}
+ const url=mapsUrl(p.coords.latitude,p.coords.longitude);
+ await copyText(url);
+ $("#location-result").textContent="Copied map link: "+url;
+ logActivity("actions");
+};
+$("#share-loc-btn").onclick=async()=>{
+ const p=lastFix||await getFreshPosition(5000);
+ if(!p){$("#location-result").textContent="Unable to get location yet. Press 'Show my location' and allow GPS.";return}
+ const url=mapsUrl(p.coords.latitude,p.coords.longitude);
+ const name=(read(K.profile,{}).name||"Me").trim();
+ const text=`${name}: Here is my current location from SafeNet: ${url}`;
+ logActivity("actions");
+ if(navigator.share){try{await navigator.share({title:"My Live Location",text,url});return}catch{}}
+ window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,"_blank","noopener");
+};
+
+/* --- Real SOS Action Panel --- */
+function cleanDial(p=""){return String(p).replace(/[^\d+]/g,"")}
+function cleanWa(p=""){return String(p).replace(/\D/g,"")}
+async function openSosPanel(fromHold=false){
+ const panel=$("#sos-panel"),status=$("#sos-status");
+ panel.hidden=false;
+ if(fromHold)logActivity("actions");
+ const contacts=read(K.contacts),userName=(read(K.profile,{}).name||"SafeNet User").trim();
+ const first=contacts.find(c=>cleanDial(c.phone));
+ const callContact=$("#sos-call-contact");
+ if(first){callContact.hidden=false;callContact.href=`tel:${cleanDial(first.phone)}`;callContact.textContent=`Call ${first.name}`}
+ else{callContact.hidden=true}
+ const applyMsg=p=>{
+  const locLink=p?mapsUrl(p.coords.latitude,p.coords.longitude):"";
+  const msg=locLink?`SOS EMERGENCY from ${userName}! I need help. My location: ${locLink}`:`SOS EMERGENCY from ${userName}! I need help. (GPS unavailable — please call me immediately.)`;
+  const smsTarget=first?cleanDial(first.phone):"";
+  const waTarget=first?cleanWa(first.phone):"";
+  $("#sos-sms-link").href=`sms:${smsTarget}?body=${encodeURIComponent(msg)}`;
+  $("#sos-wa-link").href=waTarget.length>=8?`https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  $("#sos-copy-btn").onclick=async()=>{await copyText(msg);$("#sos-copy-btn").textContent="Copied!";setTimeout(()=>$("#sos-copy-btn").textContent="Copy SOS & map link",2000)};
+  return locLink;
+ };
+ applyMsg(lastFix);
+ status.textContent="Getting your current GPS location…";
+ const p=await getFreshPosition(4500);
+ const locLink=applyMsg(p);
+ status.textContent=locLink?`Location ready (${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}). Choose an action below:`:"Could not lock GPS yet — emergency call/SMS/WhatsApp links are ready below.";
+}
+function sosActivate(){openSosPanel(true)}
+$("#sos-preview-btn").onclick=()=>openSosPanel(false);
+$("#sos-dismiss-btn").onclick=()=>{$("#sos-panel").hidden=true;stopSiren()};
+$("#sos-siren-btn").onclick=toggleSiren;
+$("#sos-siren-quick").onclick=toggleSiren;
 (function(){const b=$("#sos-trigger"),w=$("#beacon");let t=null;
  const stop=()=>{clearTimeout(t);t=null;w.classList.remove("holding")};
- const start=()=>{if(t)return;w.classList.add("holding");t=setTimeout(()=>{stop();if(navigator.vibrate)navigator.vibrate(60);sosActivate()},1400)};
+ const start=()=>{if(t)return;w.classList.add("holding");t=setTimeout(()=>{stop();if(navigator.vibrate)navigator.vibrate([120,60,120]);sosActivate()},1400)};
  b.addEventListener("pointerdown",e=>{e.preventDefault();start()});
  ["pointerup","pointerleave","pointercancel","blur","keyup"].forEach(ev=>b.addEventListener(ev,stop));
  b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();start()}});
  b.addEventListener("contextmenu",e=>e.preventDefault());})();
-var map=null,marker=null,accCircle=null,trail=null,watchId=null,pts=[];
-const brandColor=()=>getComputedStyle(document.body).getPropertyValue("--brand").trim()||"#1e7b63";
-function ensureMap(){const out=$("#location-result");if(map)return true;
- if(!window.L){out.textContent="The map library could not load. Check your internet connection and reload.";return false}
- $("#map-placeholder").hidden=true;map=L.map("map").setView([22.3,73.2],5);
- L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
- trail=L.polyline([],{weight:5,opacity:.85,color:brandColor()}).addTo(map);return true}
-function showFix(p,recenter){const c=p.coords,ll=[c.latitude,c.longitude],col=brandColor();
- if(!marker){marker=L.circleMarker(ll,{radius:9,color:"#fff",weight:3,fillColor:col,fillOpacity:1}).addTo(map);accCircle=L.circle(ll,{radius:c.accuracy,color:col,weight:1,fillOpacity:.12}).addTo(map);map.setView(ll,17)}
- else{marker.setLatLng(ll);accCircle.setLatLng(ll).setRadius(c.accuracy);if(recenter)map.panTo(ll)}
- if(watchId!==null){pts.push(ll);trail.setLatLngs(pts)}
- const kmh=c.speed==null?"–":(c.speed*3.6).toFixed(1)+" km/h";
- $("#location-result").textContent=`${c.latitude.toFixed(5)}, ${c.longitude.toFixed(5)}`;
- $("#readout").innerHTML=`<span>Accuracy <b>±${Math.round(c.accuracy)} m</b></span><span>Speed <b>${kmh}</b></span><span>Updated <b>${new Date(p.timestamp).toLocaleTimeString()}</b></span>`}
-function geoError(err){$("#location-result").textContent=err.code===1?"Location permission was denied. Allow it in your browser's site settings.":"Unable to get location. Turn on GPS or location services and try again."}
-const geoOpts={enableHighAccuracy:true,timeout:15000,maximumAge:0};
-$("#locate-btn").onclick=()=>{const out=$("#location-result");if(!navigator.geolocation){out.textContent="Location is not supported by this browser.";return}if(!ensureMap())return;out.textContent="Requesting location permission…";navigator.geolocation.getCurrentPosition(p=>showFix(p,true),geoError,geoOpts)};
-$("#track-btn").onclick=()=>{const btn=$("#track-btn"),tag=$("#share-tag"),out=$("#location-result");
- if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;btn.textContent="Start live tracking";btn.classList.remove("danger");tag.textContent="Not sharing";tag.classList.add("warn");return}
- if(!navigator.geolocation){out.textContent="Location is not supported by this browser.";return}if(!ensureMap())return;
- pts=[];trail.setLatLngs([]);out.textContent="Waiting for GPS signal…";
- watchId=navigator.geolocation.watchPosition(p=>showFix(p,true),e=>{geoError(e);if(e.code===1){navigator.geolocation.clearWatch(watchId);watchId=null;btn.textContent="Start live tracking";btn.classList.remove("danger")}},geoOpts);
- btn.textContent="Stop tracking";btn.classList.add("danger");tag.textContent="Tracking on this device only";tag.classList.remove("warn")};
-$("#chat-form").onsubmit=e=>{e.preventDefault();let input=e.target.elements.message,v=input.value.trim();if(!v)return;$("#chat-log").insertAdjacentHTML("beforeend",`<div class="item"><div><strong>You</strong><small>${esc(v)}</small></div></div><div class="item"><div><strong>SafeNet assistant (demo)</strong><small>If you may be in immediate danger, move toward a safer populated place if possible and contact local emergency services or a trusted person. This demo cannot dispatch help.</small></div></div>`);input.value=""};
+
+/* --- Notifications & Check-in Timers --- */
+function syncNotifUI(){
+ const tag=$("#notif-status"),settingsTag=$("#settings-notif-tag");
+ if(!("Notification" in window)){
+  if(tag){tag.textContent="Not supported";tag.classList.add("warn")}
+  if(settingsTag){settingsTag.textContent="Not supported";settingsTag.classList.add("warn")}
+  return;
+ }
+ const perm=Notification.permission;
+ const label=perm==="granted"?"Enabled":perm==="denied"?"Blocked in browser":"Not enabled";
+ [tag,settingsTag].forEach(el=>{if(!el)return;el.textContent=label;el.classList.toggle("warn",perm!=="granted")});
+}
+$("#notif-btn").onclick=async()=>{
+ if(!("Notification" in window)){alert("Browser notifications are not supported on this browser.");return}
+ await Notification.requestPermission();
+ syncNotifUI();
+};
+function triggerCheckinAlert(title,subtitle){
+ $("#checkin-alert-title").textContent=title;
+ $("#checkin-alert-sub").textContent=subtitle;
+ $("#checkin-alert").hidden=false;
+ if("Notification" in window&&Notification.permission==="granted"){
+  new Notification("SafeNet Check-in",{body:title+" — "+subtitle});
+ }
+}
+$("#checkin-safe-btn").onclick=()=>{$("#checkin-alert").hidden=true;logActivity("checkins")};
+$("#manual-checkin-btn").onclick=()=>{logActivity("checkins");const b=$("#manual-checkin-btn");b.textContent="Check-in logged ✓";setTimeout(()=>b.textContent='Log "I\'m Safe" check-in now',2000)};
+
+let countdownEnd=null,countdownInterval=null;
+function stopCountdown(msg="No active countdown timer."){
+ clearInterval(countdownInterval);countdownInterval=null;countdownEnd=null;
+ $("#timer-status").textContent=msg;$("#timer-cancel-btn").hidden=true;
+}
+function startCountdown(mins){
+ stopCountdown();
+ countdownEnd=Date.now()+mins*60000;
+ $("#timer-cancel-btn").hidden=false;
+ const tick=()=>{
+  const rem=Math.max(0,countdownEnd-Date.now());
+  if(rem<=0){
+   stopCountdown("Check-in timer finished!");
+   triggerCheckinAlert("Check-in timer ended","Please confirm you are safe.");
+   go("schedule");
+   return;
+  }
+  const m=Math.floor(rem/60000),s=Math.floor((rem%60000)/1000);
+  $("#timer-status").textContent=`Check-in due in ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+ };
+ tick();countdownInterval=setInterval(tick,1000);
+}
+$$("[data-timer]").forEach(b=>b.addEventListener("click",()=>startCountdown(Number(b.dataset.timer))));
+$("#timer-cancel-btn").onclick=()=>stopCountdown("Timer cancelled.");
+
+const firedReminders=new Set();
+function dayMatches(rule,now){
+ const d=now.getDay(),names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+ if(rule==="Every day")return true;
+ if(rule==="Weekdays")return d>=1&&d<=5;
+ if(rule==="Weekends")return d===0||d===6;
+ return rule===names[d];
+}
+setInterval(()=>{
+ const now=new Date(),hhmm=`${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+ const today=localDateKey(now);
+ read(K.schedule).forEach((r,i)=>{
+  const stamp=`${today}|${i}|${r.time}`;
+  if(r.time===hhmm&&dayMatches(r.day,now)&&!firedReminders.has(stamp)){
+   firedReminders.add(stamp);
+   triggerCheckinAlert(`Scheduled check-in: ${r.title}`,`${r.day} at ${r.time} — tap "I'm Safe" to log it.`);
+  }
+ });
+},15000);
+
+/* --- Offline Safety Guide Assistant (Phase 1) --- */
+function replyFor(q){
+ const t=q.toLowerCase();
+ if(/follow|stalk|danger|help|scared|attack|sos|unsafe|threat/.test(t))
+  return "If you feel unsafe right now: 1) Move immediately toward a well-lit, crowded shop, security desk, or police booth. 2) Open the SOS tab (or tap the red SOS button) to sound the siren, call 112, or send your GPS link via SMS/WhatsApp. 3) Stay on a phone call with a trusted contact until you reach safety.";
+ if(/number|helpline|police|112|911|emergency/.test(t))
+  return "Key emergency numbers: 112 (National Emergency, India & EU), 100 (Police), 1091 (Women's Helpline in India), 181 (Women Helpline), 911 (US/Canada). You can tap 'Call 112' directly inside the SOS screen.";
+ if(/walk|night|alone|dark|street/.test(t))
+  return "Walking alone tips: Stay in well-lit main streets, keep one earphone out to stay aware, share your live Google Maps link from the Location tab before leaving, and start a 15-minute Check-in Timer in Safety Schedule.";
+ if(/cab|taxi|auto|uber|ola|ride|bus/.test(t))
+  return "Cab/ride safety tips: Verify the vehicle plate and driver before boarding, sit behind the driver on the rear passenger side, share your live map link from SafeNet's Location screen with a trusted contact, and avoid falling asleep.";
+ return "I'm currently running in offline guide mode (live Gemini AI connects in Phase 3). Try asking about emergency numbers, walking alone, cab safety, or what to do if someone is following you.";
+}
+function sendChatMessage(v){
+ const text=v.trim();if(!text)return;
+ $("#chat-log").insertAdjacentHTML("beforeend",`<div class="item"><div><strong>You</strong><small>${esc(text)}</small></div></div><div class="item"><div><strong>SafeNet safety guide</strong><small>${esc(replyFor(text))}</small></div></div>`);
+}
+$("#chat-form").onsubmit=e=>{e.preventDefault();let input=e.target.elements.message;sendChatMessage(input.value);input.value=""};
+$$("#assistant-prompts [data-prompt]").forEach(b=>b.addEventListener("click",()=>sendChatMessage(b.dataset.prompt)));
 
 const menuToggle=$("#menu-toggle"),drawerBackdrop=$("#drawer-backdrop");
 function closeMenu(){document.body.classList.remove("menu-open");menuToggle?.setAttribute("aria-expanded","false")}
@@ -305,6 +645,8 @@ drawerBackdrop?.addEventListener("click",closeMenu);
 $$(".nav [data-go]").forEach(b=>b.addEventListener("click",closeMenu));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 
-applyTheme(localStorage.getItem(THEME_KEY)||"daylight");updateProfile();refreshDashboard();renderContacts();renderSchedule();const start=location.hash.slice(1);if(titles[start])go(start);
+applyTheme(localStorage.getItem(THEME_KEY)||"daylight");
+updateProfile();refreshDashboard();renderContacts();renderSchedule();syncNotifUI();
+const start=location.hash.slice(1);if(titles[start])go(start);
 </script>
 </body></html>
