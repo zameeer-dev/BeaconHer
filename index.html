@@ -1,652 +1,2392 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SafeNet — Women's Safety</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<style>
-:root{--r:18px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Figtree,system-ui,Segoe UI,Arial,sans-serif;transition:background-color .45s,color .45s;-webkit-font-smoothing:antialiased}
-body,.sidebar,.card,.item,.btn,.tag,.notice,.field input,.field select,.field textarea,.topbar,.theme-option,.nav button{transition:background-color .45s,color .45s,border-color .45s}
-h1,h2,h3,.brand,.stat,.sosbutton,.you,.stats b{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
-:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
-body[data-theme=daylight]{--bg:#f2f6f1;--surface:#fff;--surface2:#e8efe9;--ink:#14302a;--muted:#567068;--line:#d5e0d8;--brand:#1e7b63;--brand-ink:#fff;--brand-soft:#ddefe6;--sos:#d63227;--sos-ink:#fff;--ok:#1e7b63;--warn:#9a6208;--warn-soft:#fbefd5}
-body[data-theme=lilac]{--bg:#f5f2fa;--surface:#fff;--surface2:#ece7f6;--ink:#2a2144;--muted:#6b6285;--line:#ddd5ec;--brand:#6f4fc4;--brand-ink:#fff;--brand-soft:#e7dff7;--sos:#d63227;--sos-ink:#fff;--ok:#2d7d62;--warn:#946010;--warn-soft:#f8ecd6}
-body[data-theme=rose]{--bg:#fbf3f5;--surface:#fff;--surface2:#f5e6ea;--ink:#3a1727;--muted:#86606e;--line:#ebd3da;--brand:#b02f68;--brand-ink:#fff;--brand-soft:#f8dce6;--sos:#d9440f;--sos-ink:#fff;--ok:#2d7d62;--warn:#946010;--warn-soft:#f8ecd6}
-body[data-theme=sky]{--bg:#eff5fa;--surface:#fff;--surface2:#e2ecf5;--ink:#12293f;--muted:#566f88;--line:#d0deea;--brand:#1f6fb5;--brand-ink:#fff;--brand-soft:#dbe9f6;--sos:#d63227;--sos-ink:#fff;--ok:#1e7b63;--warn:#946010;--warn-soft:#f8ecd6}
-body[data-theme=nightlight]{color-scheme:dark;--bg:#1a1730;--surface:#25213f;--surface2:#2f2a4d;--ink:#f1eefa;--muted:#a9a3c6;--line:#3a3560;--brand:#ffc25e;--brand-ink:#2b1d00;--brand-soft:#3b3252;--sos:#ff5c4d;--sos-ink:#2b0805;--ok:#7fe0b6;--warn:#ffc25e;--warn-soft:#41355a}
-body[data-theme=evergreen]{color-scheme:dark;--bg:#0f2420;--surface:#17332d;--surface2:#1f3f38;--ink:#e9f5ef;--muted:#9dbbb0;--line:#2b4d44;--brand:#6eddb3;--brand-ink:#06261c;--brand-soft:#214a40;--sos:#ff6a57;--sos-ink:#2b0805;--ok:#6eddb3;--warn:#f1c675;--warn-soft:#3b3a2a}
-.app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
-.sidebar{background:var(--surface);border-right:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:11px;padding:0 10px;font-size:21px;font-weight:700;letter-spacing:-.3px}
-.brandmark{width:34px;height:34px;border-radius:50%;border:3px solid var(--brand);display:grid;place-items:center;font-size:0;position:relative}
-.brandmark:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--brand)}
-.navlabel{font-size:12px;color:var(--muted);padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:3px}
-.nav button{width:100%;border:0;background:transparent;color:var(--muted);padding:11px 12px;border-radius:12px;text-align:left;display:flex;align-items:center;gap:12px;font-weight:600;min-height:44px}
-.nav button:hover{background:var(--surface2);color:var(--ink)}.nav button.active{background:var(--brand-soft);color:var(--brand)}
-.sidebarbottom{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}.userchip{display:flex;align-items:center;gap:10px;padding:8px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700;flex-shrink:0}
-main{min-width:0;padding:30px clamp(17px,4vw,52px) 90px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
-.heading-group{display:flex;align-items:center;gap:12px;min-width:0}
-.eyebrow{font-size:13px;color:var(--brand);font-weight:700}
-.title{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;line-height:1.1;margin:4px 0 4px;font-weight:700}.sub{margin:0;color:var(--muted)}
-.topactions{display:flex;gap:9px;align-items:center}
-.menu-toggle{display:none;border:1px solid var(--line);background:var(--surface);width:42px;height:42px;border-radius:12px;font-size:20px}
-.drawer-backdrop{display:none}
-.btn{border:1.5px solid var(--line);background:var(--surface);padding:10px 18px;border-radius:999px;font-weight:600;transition:transform .15s,background-color .3s,border-color .3s}
-.btn:hover{border-color:var(--brand);transform:translateY(-1px)}.btn:active{transform:scale(.97)}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.btn.danger{background:transparent;border-color:color-mix(in srgb,var(--sos) 45%,transparent);color:var(--sos)}
-.grid{display:grid;gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;min-width:0}
-.card h2,.card h3{margin:0 0 6px;letter-spacing:-.4px}.card h2{font-size:22px}.card p{color:var(--muted);margin:5px 0}
-.card.hero{border-radius:28px;background:var(--brand-soft);border-color:transparent;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding:clamp(22px,3.4vw,40px)}
-.hero h2{font-size:clamp(26px,3.2vw,36px);line-height:1.12;letter-spacing:-1px}.hero p{color:var(--ink);opacity:.78;max-width:46ch}
-.stats{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0 4px}.stats b{display:block;font-size:30px;line-height:1.1;letter-spacing:-1px}.stats span{font-size:13px;color:var(--muted)}
-.stat{font-size:30px;font-weight:700;margin-top:12px}
-.tag{display:inline-flex;padding:4px 11px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700}.tag.warn{background:var(--warn-soft);color:var(--warn)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;font-weight:600}
-.field input,.field select,.field textarea{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
-.list{display:grid;gap:9px;margin-top:14px}
-.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;background:var(--bg);border:1px solid var(--line);border-radius:14px;width:100%;text-align:left}
-button.item:hover{border-color:var(--brand)}.item small{display:block;color:var(--muted)}
-.empty{padding:22px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:14px}
-.notice{border-left:4px solid var(--warn);background:var(--warn-soft);color:var(--ink);border-radius:6px 14px 14px 6px;padding:12px 16px;margin:16px 0}.muted{color:var(--muted)}
-.view{display:none}.view.active{display:block;animation:viewIn .4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes viewIn{from{opacity:0;transform:translateY(10px)}}
-.circle{position:relative;width:min(100%,340px);aspect-ratio:1;justify-self:center;border:0;background:none;padding:0}
-.ring{position:absolute;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--brand) 35%,transparent);animation:ringIn 1s cubic-bezier(.2,.8,.2,1) both}
-.r1{inset:0}.r2{inset:17%;animation-delay:.14s;border-style:dashed}.r3{inset:32%;animation-delay:.28s;background:var(--surface);border-color:transparent}
-.circle:hover .r2{border-color:var(--brand)}
-.you{position:absolute;inset:40%;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:24px;font-weight:700;animation:popY .5s .55s cubic-bezier(.3,1.6,.5,1) both}
-.node{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--surface);border:2px solid var(--brand);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px;animation:popN .5s cubic-bezier(.3,1.6,.5,1) both}
-.node.ghost{border:2px dashed var(--line);color:var(--muted);background:transparent}
-@keyframes ringIn{from{transform:scale(.45);opacity:0}}@keyframes popY{from{transform:scale(0)}}@keyframes popN{from{transform:translate(-50%,-50%) scale(0)}}
-.sosarea{text-align:center;padding:28px 12px}
-.beacon{position:relative;width:200px;height:200px;margin:46px auto 38px}
-.beacon:before,.beacon:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sos);opacity:0;animation:beacon 3s ease-out infinite}.beacon:after{animation-delay:1.5s}
-@keyframes beacon{0%{transform:scale(1);opacity:.32}100%{transform:scale(1.8);opacity:0}}
-.sosbutton{position:relative;z-index:1;width:100%;height:100%;border:0;border-radius:50%;background:var(--sos);color:var(--sos-ink);font-size:38px;font-weight:800;box-shadow:inset 0 0 0 9px #ffffff2e;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .2s}
-.holdring{position:absolute;inset:-13px;width:calc(100% + 26px);height:calc(100% + 26px);transform:rotate(-90deg);z-index:2;pointer-events:none}
-.holdring circle{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;transition:stroke-dashoffset .25s}
-.beacon.holding .holdring circle{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s linear}.beacon.holding .sosbutton{transform:scale(.95)}
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;border:0;border-radius:99px;background:var(--sos);color:var(--sos-ink);font-weight:800;padding:13px 22px;box-shadow:0 8px 24px color-mix(in srgb,var(--sos) 40%,transparent)}
-body[data-view=sos] .fab{display:none}
-.mapbox{min-height:240px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface2);display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
-.mapbox:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,transparent 0 38px,var(--line) 39px 40px),repeating-linear-gradient(125deg,transparent 0 56px,var(--line) 57px 58px);opacity:.7}
-.mapcontent{position:relative}.pin{font-size:34px;color:var(--brand)}
-.profilehead{display:flex;gap:14px;align-items:center}.profilehead .avatar{width:58px;height:58px;font-size:20px}
-.analytics-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.chart-wrap{height:220px;display:flex;align-items:flex-end;gap:clamp(8px,2vw,18px);padding:22px 8px 28px;border-bottom:1.5px solid var(--line)}
-.bar-group{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:9px;min-width:0}
-.bar{width:min(34px,70%);min-height:8px;border-radius:10px 10px 3px 3px;background:var(--brand);transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
-.bar-group:nth-child(2) .bar{animation-delay:.06s}.bar-group:nth-child(3) .bar{animation-delay:.12s}.bar-group:nth-child(4) .bar{animation-delay:.18s}.bar-group:nth-child(5) .bar{animation-delay:.24s}.bar-group:nth-child(6) .bar{animation-delay:.3s}.bar-group:nth-child(7) .bar{animation-delay:.36s}
-.bar.alt{background:color-mix(in srgb,var(--brand) 38%,var(--surface))}@keyframes grow{from{transform:scaleY(0)}}
-.bar-label{font-size:12px;color:var(--muted)}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:13px}
-.legend span{display:flex;align-items:center;gap:7px}.dot{width:9px;height:9px;border-radius:50%;background:var(--brand)}.dot.alt{background:color-mix(in srgb,var(--brand) 38%,var(--surface))}
-.metric-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0}.metric-value{font-size:20px;font-weight:700}
-.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .8s cubic-bezier(.2,.8,.2,1)}
-.chart-note{font-size:12px;color:var(--muted);margin-top:12px}
-.livemap{height:min(62vh,460px);min-height:300px;border-radius:var(--r);border:1px solid var(--line);margin-top:16px;position:relative;overflow:hidden;background:var(--surface2);isolation:isolate}.livemap #map{height:100%}.livemap .mapcontent{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.livemap [hidden]{display:none}.readout{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}.readout b{color:var(--ink)}
-.theme-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.theme-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px;margin-top:20px}
-.theme-option{text-align:left;padding:9px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);display:grid;gap:5px;transition:transform .2s,border-color .3s,box-shadow .3s}
-.theme-option:hover{transform:translateY(-2px);border-color:var(--brand)}
-.theme-option[aria-pressed=true]{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
-.theme-option strong{font-size:14px;padding:0 3px}.theme-option small{font-size:12px;color:var(--muted);padding:0 3px 3px}
-.theme-preview{height:70px;border-radius:10px;padding:10px;display:flex;align-items:flex-end;gap:6px;background:var(--p-bg)}
-.theme-preview i{flex:1;height:26px;border-radius:6px;background:var(--p-card)}.theme-preview i:first-child{background:var(--p-brand);height:40px}.theme-preview i:last-child{background:var(--p-sos);flex:0 0 14px;height:14px;border-radius:50%}
-.p-daylight{--p-bg:#f2f6f1;--p-card:#fff;--p-brand:#1e7b63;--p-sos:#d63227}.p-lilac{--p-bg:#f5f2fa;--p-card:#fff;--p-brand:#6f4fc4;--p-sos:#d63227}.p-rose{--p-bg:#fbf3f5;--p-card:#fff;--p-brand:#b02f68;--p-sos:#d9440f}
-.p-sky{--p-bg:#eff5fa;--p-card:#fff;--p-brand:#1f6fb5;--p-sos:#d63227}.p-nightlight{--p-bg:#1a1730;--p-card:#3a3560;--p-brand:#ffc25e;--p-sos:#ff5c4d}.p-evergreen{--p-bg:#0f2420;--p-card:#2b4d44;--p-brand:#6eddb3;--p-sos:#ff6a57}
-.theme-status{font-size:13px!important;margin-top:14px!important}
-.sos-panel{margin-top:20px;text-align:left;padding:18px;border-radius:16px;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--sos) 45%,var(--line));display:grid;gap:12px}
-.sos-panel[hidden],.checkin-banner[hidden]{display:none}
-.sos-panel h3{margin:0;color:var(--sos)}
-.btn.sos-active{background:var(--sos);border-color:var(--sos);color:var(--sos-ink);animation:sirenPulse 1s ease-in-out infinite}
-@keyframes sirenPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.checkin-banner{margin-bottom:16px;padding:16px 18px;border-radius:16px;background:var(--warn-soft);border:1.5px solid var(--warn);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.quick-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.bar.zero{min-height:6px;opacity:.32}
-footer{color:var(--muted);font-size:12px;margin-top:30px}
-@media(max-width:880px){
-.app{display:block}.sidebar{position:fixed;z-index:30;left:0;top:0;bottom:0;width:min(290px,84vw);height:100dvh;overflow-y:auto;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-body.menu-open .sidebar{transform:none;box-shadow:18px 0 50px #0006}
-.drawer-backdrop{display:block;position:fixed;inset:0;background:#0a14188c;z-index:29;opacity:0;pointer-events:none;transition:opacity .3s}body.menu-open .drawer-backdrop{opacity:1;pointer-events:auto}
-.menu-toggle{display:inline-grid;place-items:center;flex:0 0 auto}main{padding:20px clamp(15px,3vw,28px) 90px}
-.topbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0 14px;margin-bottom:14px}
-.grid.three{grid-template-columns:1fr 1fr}.card.hero{grid-template-columns:1fr}}
-@media(max-width:580px){
-.two,.three,.grid.three{grid-template-columns:minmax(0,1fr)}.title{font-size:26px}.sub{font-size:13px}.topactions .btn:first-child{display:none}
-.card{padding:18px}.chart-wrap{height:190px;gap:7px}.item{align-items:flex-start}.field input,.field select,.field textarea{font-size:16px}.beacon{width:176px;height:176px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SafeNet — Women's Safety</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --r: 18px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.6 Figtree, system-ui, Segoe UI, Arial, sans-serif;
+      transition: background-color .45s, color .45s;
+      -webkit-font-smoothing: antialiased
+    }
+
+    body,
+    .sidebar,
+    .card,
+    .item,
+    .btn,
+    .tag,
+    .notice,
+    .field input,
+    .field select,
+    .field textarea,
+    .topbar,
+    .theme-option,
+    .nav button {
+      transition: background-color .45s, color .45s, border-color .45s
+    }
+
+    h1,
+    h2,
+    h3,
+    .brand,
+    .stat,
+    .sosbutton,
+    .you,
+    .stats b {
+      font-family: "Bricolage Grotesque", Figtree, system-ui, sans-serif
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer;
+      color: inherit
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--brand);
+      outline-offset: 2px
+    }
+
+    body[data-theme=daylight] {
+      --bg: #f2f6f1;
+      --surface: #fff;
+      --surface2: #e8efe9;
+      --ink: #14302a;
+      --muted: #567068;
+      --line: #d5e0d8;
+      --brand: #1e7b63;
+      --brand-ink: #fff;
+      --brand-soft: #ddefe6;
+      --sos: #d63227;
+      --sos-ink: #fff;
+      --ok: #1e7b63;
+      --warn: #9a6208;
+      --warn-soft: #fbefd5
+    }
+
+    body[data-theme=lilac] {
+      --bg: #f5f2fa;
+      --surface: #fff;
+      --surface2: #ece7f6;
+      --ink: #2a2144;
+      --muted: #6b6285;
+      --line: #ddd5ec;
+      --brand: #6f4fc4;
+      --brand-ink: #fff;
+      --brand-soft: #e7dff7;
+      --sos: #d63227;
+      --sos-ink: #fff;
+      --ok: #2d7d62;
+      --warn: #946010;
+      --warn-soft: #f8ecd6
+    }
+
+    body[data-theme=rose] {
+      --bg: #fbf3f5;
+      --surface: #fff;
+      --surface2: #f5e6ea;
+      --ink: #3a1727;
+      --muted: #86606e;
+      --line: #ebd3da;
+      --brand: #b02f68;
+      --brand-ink: #fff;
+      --brand-soft: #f8dce6;
+      --sos: #d9440f;
+      --sos-ink: #fff;
+      --ok: #2d7d62;
+      --warn: #946010;
+      --warn-soft: #f8ecd6
+    }
+
+    body[data-theme=sky] {
+      --bg: #eff5fa;
+      --surface: #fff;
+      --surface2: #e2ecf5;
+      --ink: #12293f;
+      --muted: #566f88;
+      --line: #d0deea;
+      --brand: #1f6fb5;
+      --brand-ink: #fff;
+      --brand-soft: #dbe9f6;
+      --sos: #d63227;
+      --sos-ink: #fff;
+      --ok: #1e7b63;
+      --warn: #946010;
+      --warn-soft: #f8ecd6
+    }
+
+    body[data-theme=nightlight] {
+      color-scheme: dark;
+      --bg: #1a1730;
+      --surface: #25213f;
+      --surface2: #2f2a4d;
+      --ink: #f1eefa;
+      --muted: #a9a3c6;
+      --line: #3a3560;
+      --brand: #ffc25e;
+      --brand-ink: #2b1d00;
+      --brand-soft: #3b3252;
+      --sos: #ff5c4d;
+      --sos-ink: #2b0805;
+      --ok: #7fe0b6;
+      --warn: #ffc25e;
+      --warn-soft: #41355a
+    }
+
+    body[data-theme=evergreen] {
+      color-scheme: dark;
+      --bg: #0f2420;
+      --surface: #17332d;
+      --surface2: #1f3f38;
+      --ink: #e9f5ef;
+      --muted: #9dbbb0;
+      --line: #2b4d44;
+      --brand: #6eddb3;
+      --brand-ink: #06261c;
+      --brand-soft: #214a40;
+      --sos: #ff6a57;
+      --sos-ink: #2b0805;
+      --ok: #6eddb3;
+      --warn: #f1c675;
+      --warn-soft: #3b3a2a
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr);
+      min-height: 100vh
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      padding: 24px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      position: sticky;
+      top: 0;
+      height: 100vh
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 10px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -.3px
+    }
+
+    .brandmark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid var(--brand);
+      display: grid;
+      place-items: center;
+      font-size: 0;
+      position: relative
+    }
+
+    .brandmark:after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--brand)
+    }
+
+    .navlabel {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 12px;
+      margin-bottom: 8px
+    }
+
+    .nav {
+      display: grid;
+      gap: 3px
+    }
+
+    .nav button {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 12px;
+      border-radius: 12px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      min-height: 44px
+    }
+
+    .nav button:hover {
+      background: var(--surface2);
+      color: var(--ink)
+    }
+
+    .nav button.active {
+      background: var(--brand-soft);
+      color: var(--brand)
+    }
+
+    .sidebarbottom {
+      margin-top: auto;
+      border-top: 1px solid var(--line);
+      padding-top: 15px
+    }
+
+    .userchip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: var(--brand-ink);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0
+    }
+
+    main {
+      min-width: 0;
+      padding: 30px clamp(17px, 4vw, 52px) 90px
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 28px
+    }
+
+    .heading-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      color: var(--brand);
+      font-weight: 700
+    }
+
+    .title {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin: 4px 0 4px;
+      font-weight: 700
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    .topactions {
+      display: flex;
+      gap: 9px;
+      align-items: center
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-size: 20px
+    }
+
+    .drawer-backdrop {
+      display: none
+    }
+
+    .btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform .15s, background-color .3s, border-color .3s
+    }
+
+    .btn:hover {
+      border-color: var(--brand);
+      transform: translateY(-1px)
+    }
+
+    .btn:active {
+      transform: scale(.97)
+    }
+
+    .btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink)
+    }
+
+    .btn.danger {
+      background: transparent;
+      border-color: color-mix(in srgb, var(--sos) 45%, transparent);
+      color: var(--sos)
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px
+    }
+
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .three {
+      grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 24px;
+      min-width: 0
+    }
+
+    .card h2,
+    .card h3 {
+      margin: 0 0 6px;
+      letter-spacing: -.4px
+    }
+
+    .card h2 {
+      font-size: 22px
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 5px 0
+    }
+
+    .card.hero {
+      border-radius: 28px;
+      background: var(--brand-soft);
+      border-color: transparent;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 28px;
+      align-items: center;
+      padding: clamp(22px, 3.4vw, 40px)
+    }
+
+    .hero h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      line-height: 1.12;
+      letter-spacing: -1px
+    }
+
+    .hero p {
+      color: var(--ink);
+      opacity: .78;
+      max-width: 46ch
+    }
+
+    .stats {
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+      margin: 22px 0 4px
+    }
+
+    .stats b {
+      display: block;
+      font-size: 30px;
+      line-height: 1.1;
+      letter-spacing: -1px
+    }
+
+    .stats span {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .stat {
+      font-size: 30px;
+      font-weight: 700;
+      margin-top: 12px
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .tag.warn {
+      background: var(--warn-soft);
+      color: var(--warn)
+    }
+
+    .actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 16px
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin: 13px 0
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      outline: none
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent)
+    }
+
+    .list {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      width: 100%;
+      text-align: left
+    }
+
+    button.item:hover {
+      border-color: var(--brand)
+    }
+
+    .item small {
+      display: block;
+      color: var(--muted)
+    }
+
+    .empty {
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      border: 1.5px dashed var(--line);
+      border-radius: 14px
+    }
+
+    .notice {
+      border-left: 4px solid var(--warn);
+      background: var(--warn-soft);
+      color: var(--ink);
+      border-radius: 6px 14px 14px 6px;
+      padding: 12px 16px;
+      margin: 16px 0
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .view {
+      display: none
+    }
+
+    .view.active {
+      display: block;
+      animation: viewIn .4s cubic-bezier(.2, .7, .2, 1) both
+    }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+    }
+
+    .circle {
+      position: relative;
+      width: min(100%, 340px);
+      aspect-ratio: 1;
+      justify-self: center;
+      border: 0;
+      background: none;
+      padding: 0
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid color-mix(in srgb, var(--brand) 35%, transparent);
+      animation: ringIn 1s cubic-bezier(.2, .8, .2, 1) both
+    }
+
+    .r1 {
+      inset: 0
+    }
+
+    .r2 {
+      inset: 17%;
+      animation-delay: .14s;
+      border-style: dashed
+    }
+
+    .r3 {
+      inset: 32%;
+      animation-delay: .28s;
+      background: var(--surface);
+      border-color: transparent
+    }
+
+    .circle:hover .r2 {
+      border-color: var(--brand)
+    }
+
+    .you {
+      position: absolute;
+      inset: 40%;
+      border-radius: 50%;
+      background: var(--brand);
+      color: var(--brand-ink);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 700;
+      animation: popY .5s .55s cubic-bezier(.3, 1.6, .5, 1) both
+    }
+
+    .node {
+      position: absolute;
+      width: 15%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--brand);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      animation: popN .5s cubic-bezier(.3, 1.6, .5, 1) both
+    }
+
+    .node.ghost {
+      border: 2px dashed var(--line);
+      color: var(--muted);
+      background: transparent
+    }
+
+    @keyframes ringIn {
+      from {
+        transform: scale(.45);
+        opacity: 0
+      }
+    }
+
+    @keyframes popY {
+      from {
+        transform: scale(0)
+      }
+    }
+
+    @keyframes popN {
+      from {
+        transform: translate(-50%, -50%) scale(0)
+      }
+    }
+
+    .sosarea {
+      text-align: center;
+      padding: 28px 12px
+    }
+
+    .beacon {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 46px auto 38px
+    }
+
+    .beacon:before,
+    .beacon:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--sos);
+      opacity: 0;
+      animation: beacon 3s ease-out infinite
+    }
+
+    .beacon:after {
+      animation-delay: 1.5s
+    }
+
+    @keyframes beacon {
+      0% {
+        transform: scale(1);
+        opacity: .32
+      }
+
+      100% {
+        transform: scale(1.8);
+        opacity: 0
+      }
+    }
+
+    .sosbutton {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 50%;
+      background: var(--sos);
+      color: var(--sos-ink);
+      font-size: 38px;
+      font-weight: 800;
+      box-shadow: inset 0 0 0 9px #ffffff2e;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform .2s
+    }
+
+    .holdring {
+      position: absolute;
+      inset: -13px;
+      width: calc(100% + 26px);
+      height: calc(100% + 26px);
+      transform: rotate(-90deg);
+      z-index: 2;
+      pointer-events: none
+    }
+
+    .holdring circle {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 289;
+      stroke-dashoffset: 289;
+      transition: stroke-dashoffset .25s
+    }
+
+    .beacon.holding .holdring circle {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1.4s linear
+    }
+
+    .beacon.holding .sosbutton {
+      transform: scale(.95)
+    }
+
+    .fab {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 20;
+      border: 0;
+      border-radius: 99px;
+      background: var(--sos);
+      color: var(--sos-ink);
+      font-weight: 800;
+      padding: 13px 22px;
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--sos) 40%, transparent)
+    }
+
+    body[data-view=sos] .fab {
+      display: none
+    }
+
+    .mapbox {
+      min-height: 240px;
+      border-radius: var(--r);
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .mapbox:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(35deg, transparent 0 38px, var(--line) 39px 40px), repeating-linear-gradient(125deg, transparent 0 56px, var(--line) 57px 58px);
+      opacity: .7
+    }
+
+    .mapcontent {
+      position: relative
+    }
+
+    .pin {
+      font-size: 34px;
+      color: var(--brand)
+    }
+
+    .profilehead {
+      display: flex;
+      gap: 14px;
+      align-items: center
+    }
+
+    .profilehead .avatar {
+      width: 58px;
+      height: 58px;
+      font-size: 20px
+    }
+
+    .analytics-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .chart-wrap {
+      height: 220px;
+      display: flex;
+      align-items: flex-end;
+      gap: clamp(8px, 2vw, 18px);
+      padding: 22px 8px 28px;
+      border-bottom: 1.5px solid var(--line)
+    }
+
+    .bar-group {
+      height: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 9px;
+      min-width: 0
+    }
+
+    .bar {
+      width: min(34px, 70%);
+      min-height: 8px;
+      border-radius: 10px 10px 3px 3px;
+      background: var(--brand);
+      transform-origin: bottom;
+      animation: grow .8s cubic-bezier(.2, .8, .2, 1) both
+    }
+
+    .bar-group:nth-child(2) .bar {
+      animation-delay: .06s
+    }
+
+    .bar-group:nth-child(3) .bar {
+      animation-delay: .12s
+    }
+
+    .bar-group:nth-child(4) .bar {
+      animation-delay: .18s
+    }
+
+    .bar-group:nth-child(5) .bar {
+      animation-delay: .24s
+    }
+
+    .bar-group:nth-child(6) .bar {
+      animation-delay: .3s
+    }
+
+    .bar-group:nth-child(7) .bar {
+      animation-delay: .36s
+    }
+
+    .bar.alt {
+      background: color-mix(in srgb, var(--brand) 38%, var(--surface))
+    }
+
+    @keyframes grow {
+      from {
+        transform: scaleY(0)
+      }
+    }
+
+    .bar-label {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--brand)
+    }
+
+    .dot.alt {
+      background: color-mix(in srgb, var(--brand) 38%, var(--surface))
+    }
+
+    .metric-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 0
+    }
+
+    .metric-value {
+      font-size: 20px;
+      font-weight: 700
+    }
+
+    .progress {
+      height: 8px;
+      background: var(--surface2);
+      border-radius: 99px;
+      overflow: hidden
+    }
+
+    .progress i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--brand);
+      transition: width .8s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    .chart-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    .livemap {
+      height: min(62vh, 460px);
+      min-height: 300px;
+      border-radius: var(--r);
+      border: 1px solid var(--line);
+      margin-top: 16px;
+      position: relative;
+      overflow: hidden;
+      background: var(--surface2);
+      isolation: isolate
+    }
+
+    .livemap #map {
+      height: 100%
+    }
+
+    .livemap .mapcontent {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      pointer-events: none
+    }
+
+    .livemap [hidden] {
+      display: none
+    }
+
+    .readout {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .readout b {
+      color: var(--ink)
+    }
+
+    .theme-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .theme-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 12px;
+      margin-top: 20px
+    }
+
+    .theme-option {
+      text-align: left;
+      padding: 9px;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      display: grid;
+      gap: 5px;
+      transition: transform .2s, border-color .3s, box-shadow .3s
+    }
+
+    .theme-option:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand)
+    }
+
+    .theme-option[aria-pressed=true] {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent)
+    }
+
+    .theme-option strong {
+      font-size: 14px;
+      padding: 0 3px
+    }
+
+    .theme-option small {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 3px 3px
+    }
+
+    .theme-preview {
+      height: 70px;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      background: var(--p-bg)
+    }
+
+    .theme-preview i {
+      flex: 1;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--p-card)
+    }
+
+    .theme-preview i:first-child {
+      background: var(--p-brand);
+      height: 40px
+    }
+
+    .theme-preview i:last-child {
+      background: var(--p-sos);
+      flex: 0 0 14px;
+      height: 14px;
+      border-radius: 50%
+    }
+
+    .p-daylight {
+      --p-bg: #f2f6f1;
+      --p-card: #fff;
+      --p-brand: #1e7b63;
+      --p-sos: #d63227
+    }
+
+    .p-lilac {
+      --p-bg: #f5f2fa;
+      --p-card: #fff;
+      --p-brand: #6f4fc4;
+      --p-sos: #d63227
+    }
+
+    .p-rose {
+      --p-bg: #fbf3f5;
+      --p-card: #fff;
+      --p-brand: #b02f68;
+      --p-sos: #d9440f
+    }
+
+    .p-sky {
+      --p-bg: #eff5fa;
+      --p-card: #fff;
+      --p-brand: #1f6fb5;
+      --p-sos: #d63227
+    }
+
+    .p-nightlight {
+      --p-bg: #1a1730;
+      --p-card: #3a3560;
+      --p-brand: #ffc25e;
+      --p-sos: #ff5c4d
+    }
+
+    .p-evergreen {
+      --p-bg: #0f2420;
+      --p-card: #2b4d44;
+      --p-brand: #6eddb3;
+      --p-sos: #ff6a57
+    }
+
+    .theme-status {
+      font-size: 13px !important;
+      margin-top: 14px !important
+    }
+
+    .sos-panel {
+      margin-top: 20px;
+      text-align: left;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1.5px solid color-mix(in srgb, var(--sos) 45%, var(--line));
+      display: grid;
+      gap: 12px
+    }
+
+    .sos-panel[hidden],
+    .checkin-banner[hidden] {
+      display: none
+    }
+
+    .sos-panel h3 {
+      margin: 0;
+      color: var(--sos)
+    }
+
+    .btn.sos-active {
+      background: var(--sos);
+      border-color: var(--sos);
+      color: var(--sos-ink);
+      animation: sirenPulse 1s ease-in-out infinite
+    }
+
+    @keyframes sirenPulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.03)
+      }
+    }
+
+    .checkin-banner {
+      margin-bottom: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--warn-soft);
+      border: 1.5px solid var(--warn);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .quick-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px
+    }
+
+    .bar.zero {
+      min-height: 6px;
+      opacity: .32
+    }
+
+    .live-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--brand-soft);
+      border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+      display: grid;
+      gap: 10px
+    }
+
+    .live-box[hidden],
+    .viewer-banner[hidden] {
+      display: none
+    }
+
+    .viewer-banner {
+      margin-bottom: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--brand-soft);
+      border: 1.5px solid var(--brand);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 30px
+    }
+
+    @media(max-width:880px) {
+      .app {
+        display: block
+      }
+
+      .sidebar {
+        position: fixed;
+        z-index: 30;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: min(290px, 84vw);
+        height: 100dvh;
+        overflow-y: auto;
+        transform: translateX(-105%);
+        transition: transform .3s cubic-bezier(.2, .8, .2, 1)
+      }
+
+      body.menu-open .sidebar {
+        transform: none;
+        box-shadow: 18px 0 50px #0006
+      }
+
+      .drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #0a14188c;
+        z-index: 29;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .3s
+      }
+
+      body.menu-open .drawer-backdrop {
+        opacity: 1;
+        pointer-events: auto
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 auto
+      }
+
+      main {
+        padding: 20px clamp(15px, 3vw, 28px) 90px
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg);
+        padding: 8px 0 14px;
+        margin-bottom: 14px
+      }
+
+      .grid.three {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .card.hero {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:580px) {
+
+      .two,
+      .three,
+      .grid.three {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .title {
+        font-size: 26px
+      }
+
+      .sub {
+        font-size: 13px
+      }
+
+      .topactions .btn:first-child {
+        display: none
+      }
+
+      .card {
+        padding: 18px
+      }
+
+      .chart-wrap {
+        height: 190px;
+        gap: 7px
+      }
+
+      .item {
+        align-items: flex-start
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        font-size: 16px
+      }
+
+      .beacon {
+        width: 176px;
+        height: 176px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 </head>
+
 <body data-theme="daylight" data-view="dashboard">
-<div class="drawer-backdrop" id="drawer-backdrop"></div>
-<div class="app">
-<aside class="sidebar" id="sidebar">
-  <a class="brand" href="#" data-go="dashboard"><span class="brandmark">S</span> SafeNet</a>
-  <div><div class="navlabel">Your application</div><nav class="nav" id="navigation">
-    <button class="active" data-go="dashboard">⌂ <span>Dashboard</span></button>
-    <button data-go="sos">! <span>SOS Emergency</span></button>
-    <button data-go="contacts">♡ <span>Emergency Contacts</span></button>
-    <button data-go="location">◎ <span>Live Location</span></button>
-    <button data-go="schedule">◷ <span>Safety Schedule</span></button>
-    <button data-go="assistant">✦ <span>AI Safety Assistant</span></button>
-    <button data-go="account">◉ <span>My Account</span></button>
-    <button data-go="settings">⚙ <span>Account Settings</span></button>
-  </nav></div>
-  <div class="sidebarbottom"><div class="userchip"><div class="avatar" id="side-avatar">U</div><div><strong id="side-name">My Account</strong><small class="muted" style="display:block">Personal safety space</small></div></div></div>
-</aside>
-<main>
-<header class="topbar"><div class="heading-group"><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><div><div class="eyebrow">Women's safety platform</div><h1 class="title" id="page-title">Dashboard</h1><p class="sub" id="page-sub">Your safety tools, all in one place.</p></div></div><div class="topactions"><button class="btn" data-go="account">My account</button><button class="btn primary" data-go="sos">SOS</button></div></header>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-go="dashboard"><span class="brandmark">S</span> SafeNet</a>
+      <div>
+        <div class="navlabel">Your application</div>
+        <nav class="nav" id="navigation">
+          <button class="active" data-go="dashboard">⌂ <span>Dashboard</span></button>
+          <button data-go="sos">! <span>SOS Emergency</span></button>
+          <button data-go="contacts">♡ <span>Emergency Contacts</span></button>
+          <button data-go="location">◎ <span>Live Location</span></button>
+          <button data-go="schedule">◷ <span>Safety Schedule</span></button>
+          <button data-go="assistant">✦ <span>AI Safety Assistant</span></button>
+          <button data-go="account">◉ <span>My Account</span></button>
+          <button data-go="settings">⚙ <span>Account Settings</span></button>
+        </nav>
+      </div>
+      <div class="sidebarbottom">
+        <div class="userchip">
+          <div class="avatar" id="side-avatar">U</div>
+          <div><strong id="side-name">My Account</strong><small class="muted" style="display:block">Personal safety
+              space</small></div>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="heading-group"><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation"
+            aria-expanded="false">☰</button>
+          <div>
+            <div class="eyebrow">Women's safety platform</div>
+            <h1 class="title" id="page-title">Dashboard</h1>
+            <p class="sub" id="page-sub">Your safety tools, all in one place.</p>
+          </div>
+        </div>
+        <div class="topactions"><button class="btn" data-go="account">My account</button><button class="btn primary"
+            data-go="sos">SOS</button></div>
+      </header>
 
-<section class="view active" id="view-dashboard">
- <article class="card hero"><div><span class="eyebrow">Your circle</span><h2>The people you'd call first, always one tap away.</h2><p>Add trusted contacts and plan check-ins so help is close when you need it.</p><div class="stats"><div><b id="dash-contact-count">0</b><span>trusted contacts</span></div><div><b id="dash-reminder-count">0</b><span>check-in reminders</span></div><div><b>Private</b><span>nothing shared automatically</span></div></div><div class="actions"><button class="btn primary" data-go="contacts">Add a contact</button><button class="btn" data-go="schedule">Plan a check-in</button><button class="btn" data-go="location">Check location</button></div></div>
- <button class="circle" id="circle" data-go="contacts" aria-label="Your trusted circle. Open contacts"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><span class="you" id="circle-you">U</span><span id="circle-nodes"></span></button></article>
- <div class="grid two" style="margin-top:16px">
-  <article class="card">
-   <div class="analytics-head"><div><span class="eyebrow">Weekly overview</span><h2 style="margin:4px 0">Safety activity</h2><p>Your check-ins and safety actions for this week.</p></div><span class="tag">This week</span></div>
-   <div class="chart-wrap" id="weekly-chart" aria-label="Weekly safety activity bar chart"></div>
-   <div class="legend"><span><i class="dot"></i> Check-ins</span><span><i class="dot alt"></i> Safety actions</span></div>
-   <div class="chart-note" id="chart-note">Tracked locally in this browser for the current week.</div>
-  </article>
-  <article class="card">
-   <span class="eyebrow">Your setup</span><h2 style="margin:5px 0">Safety readiness</h2><p>Based on the information saved in this browser.</p>
-   <div class="metric-line"><div><strong>Trusted contacts</strong><div class="muted" style="font-size:12px">Contacts added</div></div><div class="metric-value" id="readiness-contacts">0</div></div>
-   <div class="progress"><i id="contacts-progress" style="width:0%"></i></div>
-   <div class="metric-line"><div><strong>Check-in reminders</strong><div class="muted" style="font-size:12px">Reminders created</div></div><div class="metric-value" id="readiness-reminders">0</div></div>
-   <div class="progress"><i id="reminders-progress" style="width:0%"></i></div>
-   <div class="notice" style="margin-bottom:0">This is a setup indicator, not a real safety score or emergency guarantee.</div>
-  </article>
- </div>
- <div class="grid two" style="margin-top:16px"><article class="card"><span class="tag">Quick action</span><h2 style="margin-top:12px">Emergency options</h2><p>Open the SOS screen to preview the emergency flow and view trusted contacts.</p><div class="actions"><button class="btn primary" data-go="sos">Open SOS</button></div></article><article class="card"><span class="tag warn">Getting started</span><h2 style="margin-top:12px">Set up your account</h2><p>Add your profile and trusted contacts to personalize this prototype.</p><div class="actions"><button class="btn" data-go="account">My profile</button><button class="btn" data-go="contacts">Add contacts</button></div></article></div>
-</section>
+      <section class="view active" id="view-dashboard">
+        <article class="card hero">
+          <div><span class="eyebrow">Your circle</span>
+            <h2>The people you'd call first, always one tap away.</h2>
+            <p>Add trusted contacts and plan check-ins so help is close when you need it.</p>
+            <div class="stats">
+              <div><b id="dash-contact-count">0</b><span>trusted contacts</span></div>
+              <div><b id="dash-reminder-count">0</b><span>check-in reminders</span></div>
+              <div><b>Private</b><span>nothing shared automatically</span></div>
+            </div>
+            <div class="actions"><button class="btn primary" data-go="contacts">Add a contact</button><button
+                class="btn" data-go="schedule">Plan a check-in</button><button class="btn" data-go="location">Check
+                location</button></div>
+          </div>
+          <button class="circle" id="circle" data-go="contacts" aria-label="Your trusted circle. Open contacts"><i
+              class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><span class="you"
+              id="circle-you">U</span><span id="circle-nodes"></span></button>
+        </article>
+        <div class="grid two" style="margin-top:16px">
+          <article class="card">
+            <div class="analytics-head">
+              <div><span class="eyebrow">Weekly overview</span>
+                <h2 style="margin:4px 0">Safety activity</h2>
+                <p>Your check-ins and safety actions for this week.</p>
+              </div><span class="tag">This week</span>
+            </div>
+            <div class="chart-wrap" id="weekly-chart" aria-label="Weekly safety activity bar chart"></div>
+            <div class="legend"><span><i class="dot"></i> Check-ins</span><span><i class="dot alt"></i> Safety
+                actions</span></div>
+            <div class="chart-note" id="chart-note">Tracked locally in this browser for the current week.</div>
+          </article>
+          <article class="card">
+            <span class="eyebrow">Your setup</span>
+            <h2 style="margin:5px 0">Safety readiness</h2>
+            <p>Based on the information saved in this browser.</p>
+            <div class="metric-line">
+              <div><strong>Trusted contacts</strong>
+                <div class="muted" style="font-size:12px">Contacts added</div>
+              </div>
+              <div class="metric-value" id="readiness-contacts">0</div>
+            </div>
+            <div class="progress"><i id="contacts-progress" style="width:0%"></i></div>
+            <div class="metric-line">
+              <div><strong>Check-in reminders</strong>
+                <div class="muted" style="font-size:12px">Reminders created</div>
+              </div>
+              <div class="metric-value" id="readiness-reminders">0</div>
+            </div>
+            <div class="progress"><i id="reminders-progress" style="width:0%"></i></div>
+            <div class="notice" style="margin-bottom:0">This is a setup indicator, not a real safety score or emergency
+              guarantee.</div>
+          </article>
+        </div>
+        <div class="grid two" style="margin-top:16px">
+          <article class="card"><span class="tag">Quick action</span>
+            <h2 style="margin-top:12px">Emergency options</h2>
+            <p>Open the SOS screen to preview the emergency flow and view trusted contacts.</p>
+            <div class="actions"><button class="btn primary" data-go="sos">Open SOS</button></div>
+          </article>
+          <article class="card"><span class="tag warn">Getting started</span>
+            <h2 style="margin-top:12px">Set up your account</h2>
+            <p>Add your profile and trusted contacts to personalize this prototype.</p>
+            <div class="actions"><button class="btn" data-go="account">My profile</button><button class="btn"
+                data-go="contacts">Add contacts</button></div>
+          </article>
+        </div>
+      </section>
 
-<section class="view" id="view-sos">
- <article class="card sosarea"><div class="eyebrow">Emergency assistance</div><h2>Emergency SOS</h2><p>Press and hold the button to open emergency actions with your live location.</p><div class="beacon" id="beacon"><svg class="holdring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg><button class="sosbutton" id="sos-trigger" aria-label="SOS. Press and hold for 1.4 seconds">SOS</button></div><p class="muted">Hold for 1.4 seconds. Releasing early cancels.</p>
-  <div class="actions" style="justify-content:center"><button class="btn" type="button" id="sos-preview-btn">Open SOS actions</button><button class="btn danger" type="button" id="sos-siren-quick">Sound alarm siren</button></div>
-  <div class="sos-panel" id="sos-panel" hidden>
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>SOS Emergency Actions</h3><button class="btn" type="button" id="sos-dismiss-btn">Dismiss</button></div>
-   <p id="sos-status" class="muted" style="margin:0">Preparing emergency message and location…</p>
-   <div class="actions" style="margin-top:4px">
-    <a class="btn primary" id="sos-call-112" href="tel:112">Call 112 (Emergency)</a>
-    <a class="btn" id="sos-call-contact" href="tel:112" hidden>Call contact</a>
-    <a class="btn" id="sos-sms-link" href="sms:?body=SOS">Send SMS alert</a>
-    <a class="btn" id="sos-wa-link" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp alert</a>
-    <button class="btn" type="button" id="sos-copy-btn">Copy SOS &amp; map link</button>
-    <button class="btn danger" type="button" id="sos-siren-btn">Sound alarm siren</button>
-   </div>
-   <small class="muted">Calls, SMS, and WhatsApp open your phone's apps pre-filled with your location. Automatic background alerts will be added in Phase 3.</small>
+      <section class="view" id="view-sos">
+        <article class="card sosarea">
+          <div class="eyebrow">Emergency assistance</div>
+          <h2>Emergency SOS</h2>
+          <p>Press and hold the button to open emergency actions with your live location.</p>
+          <div class="beacon" id="beacon"><svg class="holdring" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" />
+            </svg><button class="sosbutton" id="sos-trigger"
+              aria-label="SOS. Press and hold for 1.4 seconds">SOS</button></div>
+          <p class="muted">Hold for 1.4 seconds. Releasing early cancels.</p>
+          <div class="actions" style="justify-content:center"><button class="btn" type="button"
+              id="sos-preview-btn">Open SOS actions</button><button class="btn danger" type="button"
+              id="sos-siren-quick">Sound alarm siren</button></div>
+          <div class="sos-panel" id="sos-panel" hidden>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <h3>SOS Emergency Actions</h3><button class="btn" type="button" id="sos-dismiss-btn">Dismiss</button>
+            </div>
+            <p id="sos-status" class="muted" style="margin:0">Preparing emergency message and location…</p>
+            <div class="actions" style="margin-top:4px">
+              <a class="btn primary" id="sos-call-112" href="tel:112">Call 112 (Emergency)</a>
+              <a class="btn" id="sos-call-contact" href="tel:112" hidden>Call contact</a>
+              <a class="btn" id="sos-sms-link" href="sms:?body=SOS">Send SMS alert</a>
+              <a class="btn" id="sos-wa-link" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp alert</a>
+              <button class="btn" type="button" id="sos-copy-btn">Copy SOS &amp; map link</button>
+              <button class="btn danger" type="button" id="sos-siren-btn">Sound alarm siren</button>
+            </div>
+            <small class="muted">Calls, SMS, and WhatsApp open your phone's apps pre-filled with your location.
+              Automatic background alerts will be added in Phase 3.</small>
+          </div>
+        </article>
+        <div class="notice">If you are in immediate danger, call local emergency services (112 / 911) directly. Do not
+          rely solely on a web app when mobile data or GPS may be unavailable.</div>
+        <article class="card">
+          <h3>Before an emergency</h3>
+          <p>• Add trusted contacts with country codes (e.g. +91...) so SMS and WhatsApp links work in one tap.</p>
+          <p>• Test location permission once so your browser remembers it.</p>
+          <div class="actions"><button class="btn" data-go="contacts">Manage trusted contacts</button></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-contacts">
+        <div class="grid two">
+          <article class="card">
+            <h2>Add a trusted contact</h2>
+            <form id="contact-form">
+              <div class="field"><label>Full name</label><input name="name" required placeholder="Name"></div>
+              <div class="field"><label>Phone number</label><input name="phone" type="tel" required
+                  placeholder="Phone number"></div>
+              <div class="field"><label>Relationship</label><input name="relation"
+                  placeholder="Family, friend, guardian"></div><button class="btn primary">Save contact</button>
+            </form>
+          </article>
+          <article class="card">
+            <h2>Contact privacy</h2>
+            <p id="contacts-privacy-desc">Contacts are stored in this browser until you sign in to sync across devices.
+            </p><span class="tag" id="contacts-privacy-tag">Local browser storage</span>
+          </article>
+        </div>
+        <article class="card" style="margin-top:16px">
+          <h2>Your trusted contacts</h2>
+          <div class="list" id="contact-list"></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-location">
+        <div class="viewer-banner" id="viewer-banner" hidden>
+          <div><strong id="viewer-title">Watching live location</strong>
+            <div class="muted" id="viewer-sub">Connecting to live session…</div>
+          </div>
+          <span class="tag" id="viewer-tag">Live</span>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h2>Location status</h2>
+            <p>Allow location access to see yourself on the map and share your coordinates.</p>
+            <div class="actions"><button class="btn primary" id="locate-btn">Show my location</button><button
+                class="btn" id="track-btn">Start live tracking</button><button class="btn" id="share-loc-btn">Share map
+                link</button><button class="btn" id="copy-loc-btn">Copy link</button></div>
+            <div class="readout" id="readout"></div>
+            <p class="muted" id="location-result" style="margin-top:18px">Location has not been requested.</p>
+            <div class="live-box" id="live-share-box" hidden>
+              <div><strong>Live tracking link ready</strong>
+                <div class="muted" style="font-size:13px">Anyone with this link can watch your pin move in real time
+                  until you stop tracking.</div>
+              </div>
+              <div class="actions" style="margin-top:0"><button class="btn primary" type="button"
+                  id="copy-live-link-btn">Copy live link</button><button class="btn" type="button"
+                  id="share-live-link-btn">Share live link</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Privacy controls</h2>
+            <p>Your coordinates stay on this device unless you share a link or start cloud live tracking while signed
+              in.</p><span class="tag warn" id="share-tag">Not sharing</span>
+          </article>
+        </div>
+        <div class="livemap">
+          <div id="map"></div>
+          <div class="mapcontent" id="map-placeholder">
+            <div>
+              <div class="pin">◎</div>
+              <h3>Your map appears here</h3>
+              <p>Press “Show my location” to begin.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-schedule">
+        <div class="checkin-banner" id="checkin-alert" hidden>
+          <div><strong id="checkin-alert-title">Check-in due!</strong>
+            <div class="muted" id="checkin-alert-sub">Confirm you are safe or open SOS.</div>
+          </div>
+          <div class="actions" style="margin-top:0"><button class="btn primary" type="button" id="checkin-safe-btn">I'm
+              Safe ✓</button><button class="btn danger" type="button" data-go="sos">Open SOS</button></div>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h2>New reminder</h2>
+            <form id="schedule-form">
+              <div class="field"><label>Reminder title</label><input name="title" required
+                  placeholder="Reached college / Reached home"></div>
+              <div class="field"><label>Day</label><select name="day">
+                  <option>Every day</option>
+                  <option>Weekdays</option>
+                  <option>Weekends</option>
+                  <option>Monday</option>
+                  <option>Tuesday</option>
+                  <option>Wednesday</option>
+                  <option>Thursday</option>
+                  <option>Friday</option>
+                  <option>Saturday</option>
+                  <option>Sunday</option>
+                </select></div>
+              <div class="field"><label>Time</label><input name="time" type="time" required></div><button
+                class="btn primary">Save reminder</button>
+            </form>
+          </article>
+          <article class="card">
+            <h2>Check-in &amp; notifications</h2>
+            <p>Enable browser notifications to get reminded while this tab is open, or start a quick countdown timer.
+            </p>
+            <div class="actions"><button class="btn primary" type="button" id="notif-btn">Enable
+                notifications</button><span class="tag warn" id="notif-status">Not enabled</span></div>
+            <div style="margin-top:16px"><strong>Quick check-in timer</strong>
+              <div class="quick-pills"><button class="btn" type="button" data-timer="1">1 min (test)</button><button
+                  class="btn" type="button" data-timer="15">15 min</button><button class="btn" type="button"
+                  data-timer="30">30 min</button><button class="btn" type="button" id="timer-cancel-btn"
+                  hidden>Cancel</button></div>
+              <p class="muted" id="timer-status" style="margin-top:10px">No active countdown timer.</p>
+            </div>
+            <div class="actions"><button class="btn" type="button" id="manual-checkin-btn">Log "I'm Safe" check-in
+                now</button></div>
+          </article>
+        </div>
+        <article class="card" style="margin-top:16px">
+          <h2>Your reminders</h2>
+          <div class="list" id="schedule-list"></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-assistant">
+        <div class="notice">If you may be in immediate danger, contact local emergency services (112 / 911) or a trusted
+          person. Offline guidance is shown below (live AI connects in Phase 3).</div>
+        <article class="card">
+          <h2>Safety chat</h2>
+          <p>Ask for safety tips, emergency helpline guidance, or how to use SafeNet features.</p>
+          <div class="quick-pills" id="assistant-prompts">
+            <button class="btn" type="button" data-prompt="What are the emergency helpline numbers?">Emergency
+              numbers</button>
+            <button class="btn" type="button" data-prompt="Tips for walking alone at night">Walking alone</button>
+            <button class="btn" type="button" data-prompt="Cab and ride safety tips">Cab / ride safety</button>
+            <button class="btn" type="button" data-prompt="Someone is following me, what should I do?">Being
+              followed</button>
+          </div>
+          <div class="list" id="chat-log">
+            <div class="item">
+              <div><strong>SafeNet safety guide</strong><small>Ask a safety question or tap a quick topic above. (Live
+                  Gemini AI will be connected in Phase 3.)</small></div>
+            </div>
+          </div>
+          <form id="chat-form">
+            <div class="field"><label>Your message</label><input name="message" required
+                placeholder="Type a safety question…"></div><button class="btn primary">Send message</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="view" id="view-account">
+        <div class="grid two">
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <h2>Cloud Account &amp; Sync</h2><span class="tag warn" id="cloud-status-tag">Local only</span>
+            </div>
+            <p id="cloud-config-note">Sign in with Supabase to sync your contacts, reminders, and share live tracking
+              links across devices.</p>
+            <form id="auth-form">
+              <div class="field"><label>Email</label><input name="email" type="email" required
+                  placeholder="you@example.com"></div>
+              <div class="field"><label>Password</label><input name="password" type="password" minlength="6" required
+                  placeholder="At least 6 characters"></div>
+              <div class="actions"><button class="btn primary" type="submit" id="login-btn">Log in</button><button
+                  class="btn" type="button" id="signup-btn">Create account</button></div>
+            </form>
+            <div id="auth-signed-in" hidden>
+              <p>Signed in as <strong id="auth-user-email"></strong></p>
+              <div class="actions"><button class="btn" type="button" id="sync-now-btn">Sync now</button><button
+                  class="btn danger" type="button" id="logout-btn">Log out</button></div>
+            </div>
+            <p class="muted" id="auth-msg" style="margin-top:12px"></p>
+          </article>
+          <article class="card">
+            <div class="profilehead">
+              <div class="avatar" id="profile-avatar">U</div>
+              <div>
+                <h2>Personal profile</h2>
+                <p>Update your account information.</p>
+              </div>
+            </div>
+            <form id="profile-form">
+              <div class="field"><label>Full name</label><input name="name" placeholder="Your name"></div>
+              <div class="field"><label>Email address</label><input name="email" type="email"
+                  placeholder="you@example.com"></div>
+              <div class="field"><label>Phone number</label><input name="phone" type="tel"
+                  placeholder="Your phone number"></div><button class="btn primary">Save profile</button>
+            </form>
+          </article>
+        </div>
+        <article class="card" style="margin-top:16px">
+          <h2>Account overview</h2>
+          <div class="list"><button class="item" data-go="settings"><span><strong>Account
+                  settings</strong><small>Privacy, notifications and security</small></span>›</button><button
+              class="item" data-go="contacts"><span><strong>Emergency contacts</strong><small>Manage trusted
+                  people</small></span>›</button><button class="item" data-go="schedule"><span><strong>Safety
+                  schedule</strong><small>Manage check-in reminders</small></span>›</button></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-settings">
+        <article class="card theme-card">
+          <div class="theme-heading">
+            <div><span class="eyebrow">Personalize SafeNet</span>
+              <h2 style="margin:5px 0">Choose your theme</h2>
+              <p>The selected appearance applies to this app on desktop and mobile.</p>
+            </div><span class="tag">Appearance</span>
+          </div>
+          <div class="theme-options" role="group" aria-label="Choose application theme">
+            <button class="theme-option" type="button" data-theme-choice="daylight" aria-pressed="false"><span
+                class="theme-preview p-daylight"><i></i><i></i><i></i></span><strong>Daylight</strong><small>Jade ·
+                calm</small></button>
+            <button class="theme-option" type="button" data-theme-choice="lilac" aria-pressed="false"><span
+                class="theme-preview p-lilac"><i></i><i></i><i></i></span><strong>Lilac</strong><small>Violet ·
+                soft</small></button>
+            <button class="theme-option" type="button" data-theme-choice="rose" aria-pressed="false"><span
+                class="theme-preview p-rose"><i></i><i></i><i></i></span><strong>Rose</strong><small>Berry ·
+                warm</small></button>
+            <button class="theme-option" type="button" data-theme-choice="sky" aria-pressed="false"><span
+                class="theme-preview p-sky"><i></i><i></i><i></i></span><strong>Sky</strong><small>Blue ·
+                open</small></button>
+            <button class="theme-option" type="button" data-theme-choice="nightlight" aria-pressed="false"><span
+                class="theme-preview p-nightlight"><i></i><i></i><i></i></span><strong>Nightlight</strong><small>Indigo
+                · amber</small></button>
+            <button class="theme-option" type="button" data-theme-choice="evergreen" aria-pressed="false"><span
+                class="theme-preview p-evergreen"><i></i><i></i><i></i></span><strong>Evergreen</strong><small>Forest ·
+                mint</small></button>
+          </div>
+          <p class="theme-status" id="theme-status" aria-live="polite">Daylight theme selected.</p>
+        </article>
+        <div class="grid two" style="margin-top:16px">
+          <article class="card">
+            <h2>Privacy &amp; security</h2>
+            <div class="list">
+              <div class="item">
+                <div><strong>Location permission</strong><small>Request only when needed.</small></div><span
+                  class="tag">Ask first</span>
+              </div>
+              <div class="item">
+                <div><strong>Profile visibility</strong><small>Row-level security keeps your data private.</small></div>
+                <span class="tag">Private</span>
+              </div>
+              <div class="item">
+                <div><strong>Data storage</strong><small id="settings-storage-desc">Stored locally in this browser until
+                    signed in.</small></div><span class="tag warn" id="settings-storage-tag">Local</span>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Notifications</h2>
+            <p>Browser check-in notifications work while this tab is open. Background alerts connect in Phase 3.</p>
+            <div class="list">
+              <div class="item"><strong>Safety reminders</strong><span class="tag warn" id="settings-notif-tag">Not
+                  enabled</span></div>
+              <div class="item"><strong>Cloud account sync</strong><span class="tag warn" id="settings-sync-tag">Not
+                  signed in</span></div>
+              <div class="item"><strong>Background SOS alerts</strong><span class="tag warn">Phase 3 (Worker)</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="notice">Security note: never commit secret API keys or service_role keys to GitHub. Only the
+          Supabase public anon key (protected by Row Level Security) belongs in this file.</div>
+      </section>
+      <footer>SafeNet refreshed application · UI build 2.2 · Demo only. Do not rely on this prototype for emergency
+        response.</footer>
+    </main>
   </div>
- </article>
- <div class="notice">If you are in immediate danger, call local emergency services (112 / 911) directly. Do not rely solely on a web app when mobile data or GPS may be unavailable.</div>
- <article class="card"><h3>Before an emergency</h3><p>• Add trusted contacts with country codes (e.g. +91...) so SMS and WhatsApp links work in one tap.</p><p>• Test location permission once so your browser remembers it.</p><div class="actions"><button class="btn" data-go="contacts">Manage trusted contacts</button></div></article>
-</section>
+  <button class="fab" data-go="sos" aria-label="Open SOS">SOS</button>
 
-<section class="view" id="view-contacts">
- <div class="grid two"><article class="card"><h2>Add a trusted contact</h2><form id="contact-form"><div class="field"><label>Full name</label><input name="name" required placeholder="Name"></div><div class="field"><label>Phone number</label><input name="phone" type="tel" required placeholder="Phone number"></div><div class="field"><label>Relationship</label><input name="relation" placeholder="Family, friend, guardian"></div><button class="btn primary">Save contact</button></form></article><article class="card"><h2>Contact privacy</h2><p>Contacts are stored in this browser only. They are not uploaded or sent alerts.</p><span class="tag">Local browser storage</span></article></div>
- <article class="card" style="margin-top:16px"><h2>Your trusted contacts</h2><div class="list" id="contact-list"></div></article>
-</section>
+  <script>
+    // Phase 2: Paste your Supabase Project URL and anon public key below
+    const SUPABASE_URL = "https://rwkbgwtmzoconadmomca.supabase.co/rest/v1/";
+    const SUPABASE_ANON_KEY = "sb_publishable_xQ1AEHOdBUiWrin1YBMmmw_CffE8TqB";
 
-<section class="view" id="view-location">
- <div class="grid two"><article class="card"><h2>Location status</h2><p>Allow location access to see yourself on the map and share your coordinates.</p><div class="actions"><button class="btn primary" id="locate-btn">Show my location</button><button class="btn" id="track-btn">Start live tracking</button><button class="btn" id="share-loc-btn">Share map link</button><button class="btn" id="copy-loc-btn">Copy link</button></div><div class="readout" id="readout"></div><p class="muted" id="location-result" style="margin-top:18px">Location has not been requested.</p></article><article class="card"><h2>Privacy controls</h2><p>Your coordinates stay on this device unless you choose to share a link via WhatsApp, SMS, or your device's share menu.</p><span class="tag warn" id="share-tag">Not sharing</span></article></div>
- <div class="livemap"><div id="map"></div><div class="mapcontent" id="map-placeholder"><div><div class="pin">◎</div><h3>Your map appears here</h3><p>Press “Show my location” to begin.</p></div></div></div>
-</section>
+    let sb = null, currentUser = null, viewerToken = null, viewerPoll = null, viewerChannel = null;
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+    const K = { contacts: "safenet_contacts", schedule: "safenet_schedule", profile: "safenet_profile", activity: "safenet_activity" };
+    const titles = {
+      dashboard: ["Dashboard", "Your safety tools, all in one place."],
+      sos: ["SOS Emergency", "Hold SOS for instant call, SMS, WhatsApp, and siren actions."],
+      contacts: ["Emergency Contacts", "Manage the people you trust."],
+      location: ["Live Location", "View your GPS position and share a live map link."],
+      schedule: ["Safety Schedule", "Schedule check-in reminders and countdown timers."],
+      assistant: ["AI Safety Assistant", "Safety tips and emergency guidance (AI connects in Phase 3)."],
+      account: ["My Account", "Manage your profile and account information."],
+      settings: ["Account Settings", "Privacy and preference controls."]
+    };
+    function read(k, d = []) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
+    function save(k, v) { localStorage.setItem(k, JSON.stringify(v)) }
+    const THEME_KEY = "safenet_theme";
+    const validThemes = ["daylight", "lilac", "rose", "sky", "nightlight", "evergreen"];
+    const legacyThemes = { midnight: "nightlight", light: "daylight", ocean: "sky", forest: "evergreen" };
+    function applyTheme(theme) {
+      const t = legacyThemes[theme] || theme, selected = validThemes.includes(t) ? t : "daylight";
+      document.body.dataset.theme = selected;
+      localStorage.setItem(THEME_KEY, selected);
+      $$("[data-theme-choice]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === selected)));
+      const status = $("#theme-status");
+      if (status) { const label = selected.charAt(0).toUpperCase() + selected.slice(1); status.textContent = label + " theme selected." }
+      document.documentElement.style.colorScheme = ["nightlight", "evergreen"].includes(selected) ? "dark" : "light";
+    }
+    $$("[data-theme-choice]").forEach(button => button.addEventListener("click", () => applyTheme(button.dataset.themeChoice)));
+    function esc(v = "") { return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])) }
 
-<section class="view" id="view-schedule">
- <div class="checkin-banner" id="checkin-alert" hidden>
-  <div><strong id="checkin-alert-title">Check-in due!</strong><div class="muted" id="checkin-alert-sub">Confirm you are safe or open SOS.</div></div>
-  <div class="actions" style="margin-top:0"><button class="btn primary" type="button" id="checkin-safe-btn">I'm Safe ✓</button><button class="btn danger" type="button" data-go="sos">Open SOS</button></div>
- </div>
- <div class="grid two"><article class="card"><h2>New reminder</h2><form id="schedule-form"><div class="field"><label>Reminder title</label><input name="title" required placeholder="Reached college / Reached home"></div><div class="field"><label>Day</label><select name="day"><option>Every day</option><option>Weekdays</option><option>Weekends</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div class="field"><label>Time</label><input name="time" type="time" required></div><button class="btn primary">Save reminder</button></form></article>
- <article class="card"><h2>Check-in &amp; notifications</h2><p>Enable browser notifications to get reminded while this tab is open, or start a quick countdown timer.</p>
-  <div class="actions"><button class="btn primary" type="button" id="notif-btn">Enable notifications</button><span class="tag warn" id="notif-status">Not enabled</span></div>
-  <div style="margin-top:16px"><strong>Quick check-in timer</strong><div class="quick-pills"><button class="btn" type="button" data-timer="1">1 min (test)</button><button class="btn" type="button" data-timer="15">15 min</button><button class="btn" type="button" data-timer="30">30 min</button><button class="btn" type="button" id="timer-cancel-btn" hidden>Cancel</button></div><p class="muted" id="timer-status" style="margin-top:10px">No active countdown timer.</p></div>
-  <div class="actions"><button class="btn" type="button" id="manual-checkin-btn">Log "I'm Safe" check-in now</button></div>
- </article></div>
- <article class="card" style="margin-top:16px"><h2>Your reminders</h2><div class="list" id="schedule-list"></div></article>
-</section>
+    function localDateKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function logActivity(kind = "actions") {
+      const data = read(K.activity, {});
+      const key = localDateKey();
+      if (!data[key]) data[key] = { checkins: 0, actions: 0 };
+      data[key][kind] = (data[key][kind] || 0) + 1;
+      save(K.activity, data);
+      renderWeeklyChart();
+    }
+    function renderWeeklyChart() {
+      const host = $("#weekly-chart"); if (!host) return;
+      const data = read(K.activity, {});
+      const now = new Date(), dayIdx = (now.getDay() + 6) % 7; // Monday=0..Sunday=6
+      const monday = new Date(now); monday.setDate(now.getDate() - dayIdx);
+      const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const days = labels.map((label, i) => {
+        const d = new Date(monday); d.setDate(monday.getDate() + i);
+        const entry = data[localDateKey(d)] || { checkins: 0, actions: 0 };
+        return { label, checkins: entry.checkins || 0, actions: entry.actions || 0, total: (entry.checkins || 0) + (entry.actions || 0) };
+      });
+      const maxVal = Math.max(1, ...days.map(x => x.total));
+      host.innerHTML = days.map(x => {
+        const pct = x.total ? Math.max(12, Math.round((x.total / maxVal) * 100)) : 6;
+        const cls = x.total === 0 ? "bar zero" : (x.checkins >= x.actions ? "bar" : "bar alt");
+        return `<div class="bar-group" title="${x.label}: ${x.checkins} check-ins, ${x.actions} safety actions"><div class="${cls}" style="height:${pct}%"></div><span class="bar-label">${x.label}</span></div>`;
+      }).join("");
+      const weekTotal = days.reduce((s, x) => s + x.total, 0);
+      const note = $("#chart-note");
+      if (note) note.textContent = weekTotal ? `${weekTotal} recorded safety event${weekTotal === 1 ? "" : "s"} this week (stored locally in this browser).` : "No safety events logged yet this week — add a contact, share location, or log a check-in.";
+    }
 
-<section class="view" id="view-assistant">
- <div class="notice">If you may be in immediate danger, contact local emergency services (112 / 911) or a trusted person. Offline guidance is shown below (live AI connects in Phase 3).</div>
- <article class="card"><h2>Safety chat</h2><p>Ask for safety tips, emergency helpline guidance, or how to use SafeNet features.</p>
-  <div class="quick-pills" id="assistant-prompts">
-   <button class="btn" type="button" data-prompt="What are the emergency helpline numbers?">Emergency numbers</button>
-   <button class="btn" type="button" data-prompt="Tips for walking alone at night">Walking alone</button>
-   <button class="btn" type="button" data-prompt="Cab and ride safety tips">Cab / ride safety</button>
-   <button class="btn" type="button" data-prompt="Someone is following me, what should I do?">Being followed</button>
-  </div>
-  <div class="list" id="chat-log"><div class="item"><div><strong>SafeNet safety guide</strong><small>Ask a safety question or tap a quick topic above. (Live Gemini AI will be connected in Phase 3.)</small></div></div></div>
-  <form id="chat-form"><div class="field"><label>Your message</label><input name="message" required placeholder="Type a safety question…"></div><button class="btn primary">Send message</button></form>
- </article>
-</section>
+    function go(id) {
+      if (!titles[id]) return;
+      if (id === "location" && map) setTimeout(() => map.invalidateSize(), 60);
+      $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + id));
+      $$("[data-go]").forEach(b => b.classList.toggle("active", b.dataset.go === id));
+      document.body.dataset.view = id;
+      $("#page-title").textContent = titles[id][0];
+      $("#page-sub").textContent = titles[id][1];
+      if (!viewerToken) history.replaceState(null, "", "#" + id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (id === "contacts") renderContacts();
+      if (id === "schedule") renderSchedule();
+    }
+    document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); go(b.dataset.go) } });
 
-<section class="view" id="view-account">
- <div class="grid two"><article class="card"><div class="profilehead"><div class="avatar" id="profile-avatar">U</div><div><h2>Personal profile</h2><p>Update your account information.</p></div></div><form id="profile-form"><div class="field"><label>Full name</label><input name="name" placeholder="Your name"></div><div class="field"><label>Email address</label><input name="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Phone number</label><input name="phone" type="tel" placeholder="Your phone number"></div><button class="btn primary">Save profile</button></form></article>
- <article class="card"><h2>Account overview</h2><div class="list"><button class="item" data-go="settings"><span><strong>Account settings</strong><small>Privacy, notifications and security</small></span>›</button><button class="item" data-go="contacts"><span><strong>Emergency contacts</strong><small>Manage trusted people</small></span>›</button><button class="item" data-go="schedule"><span><strong>Safety schedule</strong><small>Manage check-in reminders</small></span>›</button></div></article></div>
-</section>
+    function renderContacts() {
+      const host = $("#contact-list"), a = read(K.contacts);
+      host.innerHTML = a.length ? a.map((c, i) => `<div class="item"><div><strong>${esc(c.name)}</strong><small>${esc(c.relation || "Trusted contact")} · ${esc(c.phone)}</small></div><button class="btn danger" data-remove="${i}">Remove</button></div>`).join("") : '<div class="empty">No emergency contacts added yet.</div>';
+      $$("[data-remove]").forEach(b => b.onclick = async () => {
+        let a = read(K.contacts), removed = a.splice(+b.dataset.remove, 1)[0];
+        save(K.contacts, a); renderContacts(); refreshDashboard();
+        if (sb && currentUser && removed?.id) { await sb.from("contacts").delete().eq("id", removed.id).eq("user_id", currentUser.id) }
+      });
+    }
+    $("#contact-form").onsubmit = async e => {
+      e.preventDefault(); let f = new FormData(e.target), a = read(K.contacts);
+      const row = { name: f.get("name").trim(), phone: f.get("phone").trim(), relation: (f.get("relation") || "").trim() };
+      if (sb && currentUser) {
+        const { data, error } = await sb.from("contacts").insert({ ...row, user_id: currentUser.id }).select("id,name,phone,relation").single();
+        if (!error && data) row.id = data.id;
+      }
+      a.push(row); save(K.contacts, a); e.target.reset(); renderContacts(); refreshDashboard(); logActivity("actions");
+    };
 
-<section class="view" id="view-settings">
- <article class="card theme-card">
-  <div class="theme-heading"><div><span class="eyebrow">Personalize SafeNet</span><h2 style="margin:5px 0">Choose your theme</h2><p>The selected appearance applies to this app on desktop and mobile.</p></div><span class="tag">Appearance</span></div>
-  <div class="theme-options" role="group" aria-label="Choose application theme">
-   <button class="theme-option" type="button" data-theme-choice="daylight" aria-pressed="false"><span class="theme-preview p-daylight"><i></i><i></i><i></i></span><strong>Daylight</strong><small>Jade · calm</small></button>
-   <button class="theme-option" type="button" data-theme-choice="lilac" aria-pressed="false"><span class="theme-preview p-lilac"><i></i><i></i><i></i></span><strong>Lilac</strong><small>Violet · soft</small></button>
-   <button class="theme-option" type="button" data-theme-choice="rose" aria-pressed="false"><span class="theme-preview p-rose"><i></i><i></i><i></i></span><strong>Rose</strong><small>Berry · warm</small></button>
-   <button class="theme-option" type="button" data-theme-choice="sky" aria-pressed="false"><span class="theme-preview p-sky"><i></i><i></i><i></i></span><strong>Sky</strong><small>Blue · open</small></button>
-   <button class="theme-option" type="button" data-theme-choice="nightlight" aria-pressed="false"><span class="theme-preview p-nightlight"><i></i><i></i><i></i></span><strong>Nightlight</strong><small>Indigo · amber</small></button>
-   <button class="theme-option" type="button" data-theme-choice="evergreen" aria-pressed="false"><span class="theme-preview p-evergreen"><i></i><i></i><i></i></span><strong>Evergreen</strong><small>Forest · mint</small></button>
-   </div>
-  <p class="theme-status" id="theme-status" aria-live="polite">Daylight theme selected.</p>
- </article>
- <div class="grid two" style="margin-top:16px"><article class="card"><h2>Privacy & security</h2><div class="list"><div class="item"><div><strong>Location permission</strong><small>Request only when needed.</small></div><span class="tag">Ask first</span></div><div class="item"><div><strong>Profile visibility</strong><small>Production app should default to private.</small></div><span class="tag">Private</span></div><div class="item"><div><strong>Data storage</strong><small>Prototype data stays in this browser.</small></div><span class="tag">Local</span></div></div></article>
- <article class="card"><h2>Notifications</h2><p>Browser check-in notifications work while this tab is open. Push alerts when closed require Phase 2–4.</p><div class="list"><div class="item"><strong>Safety reminders</strong><span class="tag warn" id="settings-notif-tag">Not enabled</span></div><div class="item"><strong>Account alerts</strong><span class="tag warn">Phase 2 (Supabase)</span></div><div class="item"><strong>Background SOS alerts</strong><span class="tag warn">Phase 3 (Worker)</span></div></div></article></div>
- <div class="notice">Security note: there is no real login, password storage, cloud database, encryption, or account recovery in this front-end prototype. A secure backend is required before public use.</div>
-</section>
-<footer>SafeNet refreshed application · UI build 2.2 · Demo only. Do not rely on this prototype for emergency response.</footer>
-</main></div>
-<button class="fab" data-go="sos" aria-label="Open SOS">SOS</button>
+    function renderSchedule() {
+      let host = $("#schedule-list"), a = read(K.schedule);
+      host.innerHTML = a.length ? a.map((x, i) => `<div class="item"><div><strong>${esc(x.title)}</strong><small>${esc(x.day)} · ${esc(x.time)}</small></div><button class="btn danger" data-del="${i}">Remove</button></div>`).join("") : '<div class="empty">No reminders scheduled.</div>';
+      $$("[data-del]").forEach(b => b.onclick = async () => {
+        let a = read(K.schedule), removed = a.splice(+b.dataset.del, 1)[0];
+        save(K.schedule, a); renderSchedule(); refreshDashboard();
+        if (sb && currentUser && removed?.id) { await sb.from("schedules").delete().eq("id", removed.id).eq("user_id", currentUser.id) }
+      });
+    }
+    $("#schedule-form").onsubmit = async e => {
+      e.preventDefault(); let f = new FormData(e.target), a = read(K.schedule);
+      const row = { title: f.get("title").trim(), day: f.get("day"), time: f.get("time") };
+      if (sb && currentUser) {
+        const { data, error } = await sb.from("schedules").insert({ ...row, user_id: currentUser.id }).select("id,title,day,time").single();
+        if (!error && data) row.id = data.id;
+      }
+      a.push(row); save(K.schedule, a); e.target.reset(); renderSchedule(); refreshDashboard(); logActivity("actions");
+    };
 
-<script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const K={contacts:"safenet_contacts",schedule:"safenet_schedule",profile:"safenet_profile",activity:"safenet_activity"};
-const titles={
- dashboard:["Dashboard","Your safety tools, all in one place."],
- sos:["SOS Emergency","Hold SOS for instant call, SMS, WhatsApp, and siren actions."],
- contacts:["Emergency Contacts","Manage the people you trust."],
- location:["Live Location","View your GPS position and share a live map link."],
- schedule:["Safety Schedule","Schedule check-in reminders and countdown timers."],
- assistant:["AI Safety Assistant","Safety tips and emergency guidance (AI connects in Phase 3)."],
- account:["My Account","Manage your profile and account information."],
- settings:["Account Settings","Privacy and preference controls."]
-};
-function read(k,d=[]){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-const THEME_KEY="safenet_theme";
-const validThemes=["daylight","lilac","rose","sky","nightlight","evergreen"];
-const legacyThemes={midnight:"nightlight",light:"daylight",ocean:"sky",forest:"evergreen"};
-function applyTheme(theme){
- const t=legacyThemes[theme]||theme,selected=validThemes.includes(t)?t:"daylight";
- document.body.dataset.theme=selected;
- localStorage.setItem(THEME_KEY,selected);
- $$("[data-theme-choice]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.themeChoice===selected)));
- const status=$("#theme-status");
- if(status){const label=selected.charAt(0).toUpperCase()+selected.slice(1);status.textContent=label+" theme selected."}
- document.documentElement.style.colorScheme=["nightlight","evergreen"].includes(selected)?"dark":"light";
-}
-$$("[data-theme-choice]").forEach(button=>button.addEventListener("click",()=>applyTheme(button.dataset.themeChoice)));
-function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    $("#profile-form").onsubmit = async e => {
+      e.preventDefault(); let f = new FormData(e.target), p = { name: f.get("name").trim(), email: f.get("email").trim(), phone: f.get("phone").trim() };
+      save(K.profile, p); updateProfile(); logActivity("actions");
+      if (sb && currentUser) {
+        const { error } = await sb.from("profiles").upsert({ id: currentUser.id, ...p, updated_at: new Date().toISOString() });
+        alert(error ? "Saved locally, but cloud sync failed: " + error.message : "Profile saved & synced to cloud.");
+      } else { alert("Profile saved on this device.") }
+    };
+    function profileInitial() {
+      const name = (read(K.profile, {}).name || "").trim();
+      return (name ? name[0] : "U").toUpperCase();
+    }
+    function updateProfile() {
+      let p = read(K.profile, {}), name = p.name || "My Account", init = profileInitial();
+      $("#side-name").textContent = name;
+      $("#side-avatar").textContent = init;
+      $("#profile-avatar").textContent = init;
+      renderCircle();
+      for (let k of ["name", "email", "phone"]) if ($("#profile-form").elements[k]) $("#profile-form").elements[k].value = p[k] || "";
+    }
+    function refreshDashboard() {
+      const contacts = read(K.contacts).length, reminders = read(K.schedule).length;
+      $("#dash-contact-count").textContent = contacts; $("#dash-reminder-count").textContent = reminders;
+      $("#readiness-contacts").textContent = contacts; $("#readiness-reminders").textContent = reminders;
+      $("#contacts-progress").style.width = Math.min(contacts / 3 * 100, 100) + "%";
+      $("#reminders-progress").style.width = Math.min(reminders / 3 * 100, 100) + "%";
+      renderCircle();
+      renderWeeklyChart();
+    }
+    function renderCircle() {
+      const host = $("#circle-nodes"), you = $("#circle-you"); if (!host) return;
+      you.textContent = profileInitial();
+      const c = read(K.contacts).slice(0, 6), pos = (r, deg) => { const a = deg * Math.PI / 180; return `left:${50 + r * Math.cos(a)}%;top:${50 + r * Math.sin(a)}%` };
+      host.innerHTML = c.length ? c.map((x, i) => `<span class="node" title="${esc(x.name)}" style="${pos(i % 2 ? 33 : 48, -70 + i * 62)};animation-delay:${.7 + i * .09}s">${esc((x.name || "?").trim()[0] || "?").toUpperCase()}</span>`).join("") : [-60, 60, 180].map((d, i) => `<span class="node ghost" style="${pos(i == 1 ? 48 : 33, d)};animation-delay:${.7 + i * .1}s">+</span>`).join("");
+    }
 
-function localDateKey(d=new Date()){
- return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
-function logActivity(kind="actions"){
- const data=read(K.activity,{});
- const key=localDateKey();
- if(!data[key])data[key]={checkins:0,actions:0};
- data[key][kind]=(data[key][kind]||0)+1;
- save(K.activity,data);
- renderWeeklyChart();
-}
-function renderWeeklyChart(){
- const host=$("#weekly-chart");if(!host)return;
- const data=read(K.activity,{});
- const now=new Date(),dayIdx=(now.getDay()+6)%7; // Monday=0..Sunday=6
- const monday=new Date(now);monday.setDate(now.getDate()-dayIdx);
- const labels=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
- const days=labels.map((label,i)=>{
-  const d=new Date(monday);d.setDate(monday.getDate()+i);
-  const entry=data[localDateKey(d)]||{checkins:0,actions:0};
-  return {label,checkins:entry.checkins||0,actions:entry.actions||0,total:(entry.checkins||0)+(entry.actions||0)};
- });
- const maxVal=Math.max(1,...days.map(x=>x.total));
- host.innerHTML=days.map(x=>{
-  const pct=x.total?Math.max(12,Math.round((x.total/maxVal)*100)):6;
-  const cls=x.total===0?"bar zero":(x.checkins>=x.actions?"bar":"bar alt");
-  return `<div class="bar-group" title="${x.label}: ${x.checkins} check-ins, ${x.actions} safety actions"><div class="${cls}" style="height:${pct}%"></div><span class="bar-label">${x.label}</span></div>`;
- }).join("");
- const weekTotal=days.reduce((s,x)=>s+x.total,0);
- const note=$("#chart-note");
- if(note)note.textContent=weekTotal?`${weekTotal} recorded safety event${weekTotal===1?"":"s"} this week (stored locally in this browser).`:"No safety events logged yet this week — add a contact, share location, or log a check-in.";
-}
+    /* --- Web Audio Deterrent Siren --- */
+    let sirenCtx = null, sirenOsc = null, sirenTimer = null, sirenOn = false;
+    function updateSirenButtons() {
+      [$("#sos-siren-btn"), $("#sos-siren-quick")].forEach(btn => {
+        if (!btn) return;
+        btn.textContent = sirenOn ? "Stop alarm siren" : "Sound alarm siren";
+        btn.classList.toggle("sos-active", sirenOn);
+      });
+    }
+    function stopSiren() {
+      clearInterval(sirenTimer); sirenTimer = null;
+      try { sirenOsc?.stop() } catch { }
+      try { sirenCtx?.close() } catch { }
+      sirenOsc = null; sirenCtx = null; sirenOn = false; updateSirenButtons();
+    }
+    function toggleSiren() {
+      if (sirenOn) { stopSiren(); return }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { alert("Audio siren is not supported in this browser."); return }
+      sirenCtx = new AC();
+      if (sirenCtx.state === "suspended") sirenCtx.resume();
+      sirenOsc = sirenCtx.createOscillator();
+      const gain = sirenCtx.createGain();
+      sirenOsc.type = "sawtooth";
+      sirenOsc.frequency.value = 880;
+      gain.gain.value = 0.3;
+      sirenOsc.connect(gain); gain.connect(sirenCtx.destination);
+      sirenOsc.start();
+      let hi = true;
+      sirenTimer = setInterval(() => { if (sirenOsc && sirenCtx) sirenOsc.frequency.setValueAtTime(hi ? 1240 : 760, sirenCtx.currentTime); hi = !hi }, 320);
+      sirenOn = true; updateSirenButtons();
+    }
 
-function go(id){
- if(!titles[id])return;
- if(id==="location"&&map)setTimeout(()=>map.invalidateSize(),60);
- $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
- $$("[data-go]").forEach(b=>b.classList.toggle("active",b.dataset.go===id));
- document.body.dataset.view=id;
- $("#page-title").textContent=titles[id][0];
- $("#page-sub").textContent=titles[id][1];
- history.replaceState(null,"","#"+id);
- window.scrollTo({top:0,behavior:"smooth"});
- if(id==="contacts")renderContacts();
- if(id==="schedule")renderSchedule();
-}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
+    /* --- Live Location & Cloud Live Tracking --- */
+    var map = null, marker = null, accCircle = null, trail = null, watchId = null, pts = [], lastFix = null;
+    let activeShareToken = null, liveChannel = null, lastCloudPush = 0;
+    const brandColor = () => getComputedStyle(document.body).getPropertyValue("--brand").trim() || "#1e7b63";
+    const mapsUrl = (lat, lng) => `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+    const liveTrackUrl = token => `${location.origin}${location.pathname}#track=${token}`;
+    function makeToken() { return (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 20) }
+    function ensureMap() {
+      const out = $("#location-result"); if (map) return true;
+      if (!window.L) { out.textContent = "The map library could not load. Check your internet connection and reload."; return false }
+      $("#map-placeholder").hidden = true; map = L.map("map").setView([22.3, 73.2], 5);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
+      trail = L.polyline([], { weight: 5, opacity: .85, color: brandColor() }).addTo(map); return true;
+    }
+    function plotCoordinates(lat, lng, accuracy, speed, ts, recenter, addTrail) {
+      const ll = [lat, lng], col = brandColor();
+      if (ensureMap()) {
+        if (!marker) { marker = L.circleMarker(ll, { radius: 9, color: "#fff", weight: 3, fillColor: col, fillOpacity: 1 }).addTo(map); accCircle = L.circle(ll, { radius: accuracy || 20, color: col, weight: 1, fillOpacity: .12 }).addTo(map); map.setView(ll, 17) }
+        else { marker.setLatLng(ll); accCircle.setLatLng(ll).setRadius(accuracy || 20); if (recenter) map.panTo(ll) }
+        if (addTrail) { pts.push(ll); trail.setLatLngs(pts) }
+      }
+      const kmh = speed == null ? "–" : (speed * 3.6).toFixed(1) + " km/h";
+      $("#location-result").textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+      $("#readout").innerHTML = `<span>Accuracy <b>±${Math.round(accuracy || 0)} m</b></span><span>Speed <b>${kmh}</b></span><span>Updated <b>${new Date(ts || Date.now()).toLocaleTimeString()}</b></span>`;
+    }
+    async function pushLiveFix(c) {
+      if (!sb || !currentUser || !activeShareToken) return;
+      const sharer = (read(K.profile, {}).name || currentUser.email || "SafeNet User").trim();
+      const payload = { share_token: activeShareToken, sharer_name: sharer, lat: c.latitude, lng: c.longitude, accuracy: c.accuracy, speed: c.speed, is_active: true, updated_at: new Date().toISOString() };
+      if (liveChannel) liveChannel.send({ type: "broadcast", event: "location", payload });
+      const now = Date.now();
+      if (now - lastCloudPush >= 3000) {
+        lastCloudPush = now;
+        await sb.from("live_sessions").upsert({ ...payload, user_id: currentUser.id });
+      }
+    }
+    function showFix(p, recenter) {
+      lastFix = p;
+      const c = p.coords;
+      plotCoordinates(c.latitude, c.longitude, c.accuracy, c.speed, p.timestamp, recenter, watchId !== null);
+      if (watchId !== null && activeShareToken) pushLiveFix(c);
+    }
+    function geoError(err) {
+      $("#location-result").textContent = err.code === 1 ? "Location permission was denied. Allow it in your browser's site settings." : "Unable to get location. Turn on GPS or location services and try again.";
+    }
+    async function resetTrackUI() {
+      const btn = $("#track-btn"), tag = $("#share-tag");
+      if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null }
+      if (sb && currentUser && activeShareToken) {
+        const tok = activeShareToken;
+        if (liveChannel) { liveChannel.send({ type: "broadcast", event: "location", payload: { share_token: tok, is_active: false } }); await sb.removeChannel(liveChannel); liveChannel = null }
+        await sb.from("live_sessions").update({ is_active: false, updated_at: new Date().toISOString() }).eq("share_token", tok).eq("user_id", currentUser.id);
+      }
+      activeShareToken = null; $("#live-share-box").hidden = true;
+      btn.textContent = "Start live tracking"; btn.classList.remove("danger");
+      tag.textContent = "Not sharing"; tag.classList.add("warn");
+    }
+    const geoOpts = { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 };
+    $("#locate-btn").onclick = () => {
+      const out = $("#location-result");
+      if (!navigator.geolocation) { out.textContent = "Location is not supported by this browser."; return }
+      if (!ensureMap()) return;
+      out.textContent = "Requesting location permission…";
+      navigator.geolocation.getCurrentPosition(p => { showFix(p, true); logActivity("actions") }, geoError, geoOpts);
+    };
+    $("#track-btn").onclick = () => {
+      const btn = $("#track-btn"), tag = $("#share-tag"), out = $("#location-result");
+      if (watchId !== null) { resetTrackUI(); return }
+      if (!navigator.geolocation) { out.textContent = "Location is not supported by this browser."; return }
+      if (!ensureMap()) return;
+      pts = []; trail.setLatLngs([]); out.textContent = "Waiting for GPS signal…";
+      if (sb && currentUser) {
+        activeShareToken = makeToken();
+        liveChannel = sb.channel("track:" + activeShareToken);
+        liveChannel.subscribe();
+        $("#live-share-box").hidden = false;
+        tag.textContent = "Live cloud link active"; tag.classList.remove("warn");
+      } else {
+        activeShareToken = null; $("#live-share-box").hidden = true;
+        tag.textContent = "Tracking on this device only"; tag.classList.remove("warn");
+      }
+      watchId = navigator.geolocation.watchPosition(p => showFix(p, true), e => { geoError(e); if (e.code === 1) resetTrackUI() }, geoOpts);
+      btn.textContent = "Stop tracking"; btn.classList.add("danger");
+      logActivity("actions");
+    };
+    $("#copy-live-link-btn").onclick = async () => {
+      if (!activeShareToken) return;
+      const url = liveTrackUrl(activeShareToken);
+      await copyText(url);
+      $("#copy-live-link-btn").textContent = "Copied!";
+      setTimeout(() => $("#copy-live-link-btn").textContent = "Copy live link", 2000);
+    };
+    $("#share-live-link-btn").onclick = async () => {
+      if (!activeShareToken) return;
+      const url = liveTrackUrl(activeShareToken), name = (read(K.profile, {}).name || "Me").trim();
+      const text = `${name} is sharing live location with you on SafeNet: ${url}`;
+      if (navigator.share) { try { await navigator.share({ title: "SafeNet Live Tracking", text, url }); return } catch { } }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    };
+    function getFreshPosition(timeoutMs = 5000) {
+      return new Promise(resolve => {
+        if (!navigator.geolocation) { resolve(lastFix); return }
+        let done = false;
+        const finish = p => { if (!done) { done = true; resolve(p) } };
+        const timer = setTimeout(() => finish(lastFix), timeoutMs);
+        navigator.geolocation.getCurrentPosition(p => { clearTimeout(timer); showFix(p, false); finish(p) }, () => { clearTimeout(timer); finish(lastFix) }, { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 30000 });
+      });
+    }
+    async function copyText(text) {
+      if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true }
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy"); ta.remove(); return ok;
+    }
+    $("#copy-loc-btn").onclick = async () => {
+      const p = lastFix || await getFreshPosition(5000);
+      if (!p) { $("#location-result").textContent = "Unable to get location yet. Press 'Show my location' and allow GPS."; return }
+      const url = mapsUrl(p.coords.latitude, p.coords.longitude);
+      await copyText(url);
+      $("#location-result").textContent = "Copied map link: " + url;
+      logActivity("actions");
+    };
+    $("#share-loc-btn").onclick = async () => {
+      const p = lastFix || await getFreshPosition(5000);
+      if (!p) { $("#location-result").textContent = "Unable to get location yet. Press 'Show my location' and allow GPS."; return }
+      const url = mapsUrl(p.coords.latitude, p.coords.longitude);
+      const name = (read(K.profile, {}).name || "Me").trim();
+      const text = `${name}: Here is my current location from SafeNet: ${url}`;
+      logActivity("actions");
+      if (navigator.share) { try { await navigator.share({ title: "My Live Location", text, url }); return } catch { } }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    };
 
-function renderContacts(){
- const host=$("#contact-list"),a=read(K.contacts);
- host.innerHTML=a.length?a.map((c,i)=>`<div class="item"><div><strong>${esc(c.name)}</strong><small>${esc(c.relation||"Trusted contact")} · ${esc(c.phone)}</small></div><button class="btn danger" data-remove="${i}">Remove</button></div>`).join(""):'<div class="empty">No emergency contacts added yet.</div>';
- $$("[data-remove]").forEach(b=>b.onclick=()=>{let a=read(K.contacts);a.splice(+b.dataset.remove,1);save(K.contacts,a);renderContacts();refreshDashboard()});
-}
-$("#contact-form").onsubmit=e=>{
- e.preventDefault();let f=new FormData(e.target),a=read(K.contacts);
- a.push({name:f.get("name").trim(),phone:f.get("phone").trim(),relation:(f.get("relation")||"").trim()});
- save(K.contacts,a);e.target.reset();renderContacts();refreshDashboard();logActivity("actions");
-};
+    /* --- Real SOS Action Panel --- */
+    function cleanDial(p = "") { return String(p).replace(/[^\d+]/g, "") }
+    function cleanWa(p = "") { return String(p).replace(/\D/g, "") }
+    async function openSosPanel(fromHold = false) {
+      const panel = $("#sos-panel"), status = $("#sos-status");
+      panel.hidden = false;
+      if (fromHold) logActivity("actions");
+      const contacts = read(K.contacts), userName = (read(K.profile, {}).name || "SafeNet User").trim();
+      const first = contacts.find(c => cleanDial(c.phone));
+      const callContact = $("#sos-call-contact");
+      if (first) { callContact.hidden = false; callContact.href = `tel:${cleanDial(first.phone)}`; callContact.textContent = `Call ${first.name}` }
+      else { callContact.hidden = true }
+      const applyMsg = p => {
+        const locLink = p ? mapsUrl(p.coords.latitude, p.coords.longitude) : "";
+        const msg = locLink ? `SOS EMERGENCY from ${userName}! I need help. My location: ${locLink}` : `SOS EMERGENCY from ${userName}! I need help. (GPS unavailable — please call me immediately.)`;
+        const smsTarget = first ? cleanDial(first.phone) : "";
+        const waTarget = first ? cleanWa(first.phone) : "";
+        $("#sos-sms-link").href = `sms:${smsTarget}?body=${encodeURIComponent(msg)}`;
+        $("#sos-wa-link").href = waTarget.length >= 8 ? `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        $("#sos-copy-btn").onclick = async () => { await copyText(msg); $("#sos-copy-btn").textContent = "Copied!"; setTimeout(() => $("#sos-copy-btn").textContent = "Copy SOS & map link", 2000) };
+        return locLink;
+      };
+      applyMsg(lastFix);
+      status.textContent = "Getting your current GPS location…";
+      const p = await getFreshPosition(4500);
+      const locLink = applyMsg(p);
+      status.textContent = locLink ? `Location ready (${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}). Choose an action below:` : "Could not lock GPS yet — emergency call/SMS/WhatsApp links are ready below.";
+    }
+    function sosActivate() { openSosPanel(true) }
+    $("#sos-preview-btn").onclick = () => openSosPanel(false);
+    $("#sos-dismiss-btn").onclick = () => { $("#sos-panel").hidden = true; stopSiren() };
+    $("#sos-siren-btn").onclick = toggleSiren;
+    $("#sos-siren-quick").onclick = toggleSiren;
+    (function () {
+      const b = $("#sos-trigger"), w = $("#beacon"); let t = null;
+      const stop = () => { clearTimeout(t); t = null; w.classList.remove("holding") };
+      const start = () => { if (t) return; w.classList.add("holding"); t = setTimeout(() => { stop(); if (navigator.vibrate) navigator.vibrate([120, 60, 120]); sosActivate() }, 1400) };
+      b.addEventListener("pointerdown", e => { e.preventDefault(); start() });
+      ["pointerup", "pointerleave", "pointercancel", "blur", "keyup"].forEach(ev => b.addEventListener(ev, stop));
+      b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start() } });
+      b.addEventListener("contextmenu", e => e.preventDefault());
+    })();
 
-function renderSchedule(){
- let host=$("#schedule-list"),a=read(K.schedule);
- host.innerHTML=a.length?a.map((x,i)=>`<div class="item"><div><strong>${esc(x.title)}</strong><small>${esc(x.day)} · ${esc(x.time)}</small></div><button class="btn danger" data-del="${i}">Remove</button></div>`).join(""):'<div class="empty">No reminders scheduled.</div>';
- $$("[data-del]").forEach(b=>b.onclick=()=>{let a=read(K.schedule);a.splice(+b.dataset.del,1);save(K.schedule,a);renderSchedule();refreshDashboard()});
-}
-$("#schedule-form").onsubmit=e=>{
- e.preventDefault();let f=new FormData(e.target),a=read(K.schedule);
- a.push({title:f.get("title").trim(),day:f.get("day"),time:f.get("time")});
- save(K.schedule,a);e.target.reset();renderSchedule();refreshDashboard();logActivity("actions");
-};
+    /* --- Notifications & Check-in Timers --- */
+    function syncNotifUI() {
+      const tag = $("#notif-status"), settingsTag = $("#settings-notif-tag");
+      if (!("Notification" in window)) {
+        if (tag) { tag.textContent = "Not supported"; tag.classList.add("warn") }
+        if (settingsTag) { settingsTag.textContent = "Not supported"; settingsTag.classList.add("warn") }
+        return;
+      }
+      const perm = Notification.permission;
+      const label = perm === "granted" ? "Enabled" : perm === "denied" ? "Blocked in browser" : "Not enabled";
+      [tag, settingsTag].forEach(el => { if (!el) return; el.textContent = label; el.classList.toggle("warn", perm !== "granted") });
+    }
+    $("#notif-btn").onclick = async () => {
+      if (!("Notification" in window)) { alert("Browser notifications are not supported on this browser."); return }
+      await Notification.requestPermission();
+      syncNotifUI();
+    };
+    function triggerCheckinAlert(title, subtitle) {
+      $("#checkin-alert-title").textContent = title;
+      $("#checkin-alert-sub").textContent = subtitle;
+      $("#checkin-alert").hidden = false;
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("SafeNet Check-in", { body: title + " — " + subtitle });
+      }
+    }
+    $("#checkin-safe-btn").onclick = () => { $("#checkin-alert").hidden = true; logActivity("checkins") };
+    $("#manual-checkin-btn").onclick = () => { logActivity("checkins"); const b = $("#manual-checkin-btn"); b.textContent = "Check-in logged ✓"; setTimeout(() => b.textContent = 'Log "I\'m Safe" check-in now', 2000) };
 
-$("#profile-form").onsubmit=e=>{
- e.preventDefault();let f=new FormData(e.target),p={name:f.get("name").trim(),email:f.get("email").trim(),phone:f.get("phone").trim()};
- save(K.profile,p);updateProfile();logActivity("actions");alert("Profile saved on this device.");
-};
-function profileInitial(){
- const name=(read(K.profile,{}).name||"").trim();
- return (name?name[0]:"U").toUpperCase();
-}
-function updateProfile(){
- let p=read(K.profile,{}),name=p.name||"My Account",init=profileInitial();
- $("#side-name").textContent=name;
- $("#side-avatar").textContent=init;
- $("#profile-avatar").textContent=init;
- renderCircle();
- for(let k of ["name","email","phone"])if($("#profile-form").elements[k])$("#profile-form").elements[k].value=p[k]||"";
-}
-function refreshDashboard(){
- const contacts=read(K.contacts).length, reminders=read(K.schedule).length;
- $("#dash-contact-count").textContent=contacts;$("#dash-reminder-count").textContent=reminders;
- $("#readiness-contacts").textContent=contacts;$("#readiness-reminders").textContent=reminders;
- $("#contacts-progress").style.width=Math.min(contacts/3*100,100)+"%";
- $("#reminders-progress").style.width=Math.min(reminders/3*100,100)+"%";
- renderCircle();
- renderWeeklyChart();
-}
-function renderCircle(){
- const host=$("#circle-nodes"),you=$("#circle-you");if(!host)return;
- you.textContent=profileInitial();
- const c=read(K.contacts).slice(0,6),pos=(r,deg)=>{const a=deg*Math.PI/180;return `left:${50+r*Math.cos(a)}%;top:${50+r*Math.sin(a)}%`};
- host.innerHTML=c.length?c.map((x,i)=>`<span class="node" title="${esc(x.name)}" style="${pos(i%2?33:48,-70+i*62)};animation-delay:${.7+i*.09}s">${esc((x.name||"?").trim()[0]||"?").toUpperCase()}</span>`).join(""):[-60,60,180].map((d,i)=>`<span class="node ghost" style="${pos(i==1?48:33,d)};animation-delay:${.7+i*.1}s">+</span>`).join("");
-}
+    let countdownEnd = null, countdownInterval = null;
+    function stopCountdown(msg = "No active countdown timer.") {
+      clearInterval(countdownInterval); countdownInterval = null; countdownEnd = null;
+      $("#timer-status").textContent = msg; $("#timer-cancel-btn").hidden = true;
+    }
+    function startCountdown(mins) {
+      stopCountdown();
+      countdownEnd = Date.now() + mins * 60000;
+      $("#timer-cancel-btn").hidden = false;
+      const tick = () => {
+        const rem = Math.max(0, countdownEnd - Date.now());
+        if (rem <= 0) {
+          stopCountdown("Check-in timer finished!");
+          triggerCheckinAlert("Check-in timer ended", "Please confirm you are safe.");
+          go("schedule");
+          return;
+        }
+        const m = Math.floor(rem / 60000), s = Math.floor((rem % 60000) / 1000);
+        $("#timer-status").textContent = `Check-in due in ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      };
+      tick(); countdownInterval = setInterval(tick, 1000);
+    }
+    $$("[data-timer]").forEach(b => b.addEventListener("click", () => startCountdown(Number(b.dataset.timer))));
+    $("#timer-cancel-btn").onclick = () => stopCountdown("Timer cancelled.");
 
-/* --- Web Audio Deterrent Siren --- */
-let sirenCtx=null,sirenOsc=null,sirenTimer=null,sirenOn=false;
-function updateSirenButtons(){
- [$("#sos-siren-btn"),$("#sos-siren-quick")].forEach(btn=>{
-  if(!btn)return;
-  btn.textContent=sirenOn?"Stop alarm siren":"Sound alarm siren";
-  btn.classList.toggle("sos-active",sirenOn);
- });
-}
-function stopSiren(){
- clearInterval(sirenTimer);sirenTimer=null;
- try{sirenOsc?.stop()}catch{}
- try{sirenCtx?.close()}catch{}
- sirenOsc=null;sirenCtx=null;sirenOn=false;updateSirenButtons();
-}
-function toggleSiren(){
- if(sirenOn){stopSiren();return}
- const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC){alert("Audio siren is not supported in this browser.");return}
- sirenCtx=new AC();
- if(sirenCtx.state==="suspended")sirenCtx.resume();
- sirenOsc=sirenCtx.createOscillator();
- const gain=sirenCtx.createGain();
- sirenOsc.type="sawtooth";
- sirenOsc.frequency.value=880;
- gain.gain.value=0.3;
- sirenOsc.connect(gain);gain.connect(sirenCtx.destination);
- sirenOsc.start();
- let hi=true;
- sirenTimer=setInterval(()=>{if(sirenOsc&&sirenCtx)sirenOsc.frequency.setValueAtTime(hi?1240:760,sirenCtx.currentTime);hi=!hi},320);
- sirenOn=true;updateSirenButtons();
-}
+    const firedReminders = new Set();
+    function dayMatches(rule, now) {
+      const d = now.getDay(), names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      if (rule === "Every day") return true;
+      if (rule === "Weekdays") return d >= 1 && d <= 5;
+      if (rule === "Weekends") return d === 0 || d === 6;
+      return rule === names[d];
+    }
+    setInterval(() => {
+      const now = new Date(), hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const today = localDateKey(now);
+      read(K.schedule).forEach((r, i) => {
+        const stamp = `${today}|${i}|${r.time}`;
+        if (r.time === hhmm && dayMatches(r.day, now) && !firedReminders.has(stamp)) {
+          firedReminders.add(stamp);
+          triggerCheckinAlert(`Scheduled check-in: ${r.title}`, `${r.day} at ${r.time} — tap "I'm Safe" to log it.`);
+        }
+      });
+    }, 15000);
 
-/* --- Live Location & Sharing --- */
-var map=null,marker=null,accCircle=null,trail=null,watchId=null,pts=[],lastFix=null;
-const brandColor=()=>getComputedStyle(document.body).getPropertyValue("--brand").trim()||"#1e7b63";
-const mapsUrl=(lat,lng)=>`https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
-function ensureMap(){
- const out=$("#location-result");if(map)return true;
- if(!window.L){out.textContent="The map library could not load. Check your internet connection and reload.";return false}
- $("#map-placeholder").hidden=true;map=L.map("map").setView([22.3,73.2],5);
- L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
- trail=L.polyline([],{weight:5,opacity:.85,color:brandColor()}).addTo(map);return true;
-}
-function showFix(p,recenter){
- lastFix=p;
- const c=p.coords,ll=[c.latitude,c.longitude],col=brandColor();
- if(ensureMap()){
-  if(!marker){marker=L.circleMarker(ll,{radius:9,color:"#fff",weight:3,fillColor:col,fillOpacity:1}).addTo(map);accCircle=L.circle(ll,{radius:c.accuracy,color:col,weight:1,fillOpacity:.12}).addTo(map);map.setView(ll,17)}
-  else{marker.setLatLng(ll);accCircle.setLatLng(ll).setRadius(c.accuracy);if(recenter)map.panTo(ll)}
-  if(watchId!==null){pts.push(ll);trail.setLatLngs(pts)}
- }
- const kmh=c.speed==null?"–":(c.speed*3.6).toFixed(1)+" km/h";
- $("#location-result").textContent=`${c.latitude.toFixed(5)}, ${c.longitude.toFixed(5)}`;
- $("#readout").innerHTML=`<span>Accuracy <b>±${Math.round(c.accuracy)} m</b></span><span>Speed <b>${kmh}</b></span><span>Updated <b>${new Date(p.timestamp).toLocaleTimeString()}</b></span>`;
-}
-function geoError(err){
- $("#location-result").textContent=err.code===1?"Location permission was denied. Allow it in your browser's site settings.":"Unable to get location. Turn on GPS or location services and try again.";
-}
-function resetTrackUI(){
- const btn=$("#track-btn"),tag=$("#share-tag");
- if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}
- btn.textContent="Start live tracking";btn.classList.remove("danger");
- tag.textContent="Not sharing";tag.classList.add("warn");
-}
-const geoOpts={enableHighAccuracy:true,timeout:15000,maximumAge:0};
-$("#locate-btn").onclick=()=>{
- const out=$("#location-result");
- if(!navigator.geolocation){out.textContent="Location is not supported by this browser.";return}
- if(!ensureMap())return;
- out.textContent="Requesting location permission…";
- navigator.geolocation.getCurrentPosition(p=>{showFix(p,true);logActivity("actions")},geoError,geoOpts);
-};
-$("#track-btn").onclick=()=>{
- const btn=$("#track-btn"),tag=$("#share-tag"),out=$("#location-result");
- if(watchId!==null){resetTrackUI();return}
- if(!navigator.geolocation){out.textContent="Location is not supported by this browser.";return}
- if(!ensureMap())return;
- pts=[];trail.setLatLngs([]);out.textContent="Waiting for GPS signal…";
- watchId=navigator.geolocation.watchPosition(p=>showFix(p,true),e=>{geoError(e);if(e.code===1)resetTrackUI()},geoOpts);
- btn.textContent="Stop tracking";btn.classList.add("danger");tag.textContent="Tracking on this device only";tag.classList.remove("warn");
- logActivity("actions");
-};
-function getFreshPosition(timeoutMs=5000){
- return new Promise(resolve=>{
-  if(!navigator.geolocation){resolve(lastFix);return}
-  let done=false;
-  const finish=p=>{if(!done){done=true;resolve(p)}};
-  const timer=setTimeout(()=>finish(lastFix),timeoutMs);
-  navigator.geolocation.getCurrentPosition(p=>{clearTimeout(timer);showFix(p,false);finish(p)},()=>{clearTimeout(timer);finish(lastFix)},{enableHighAccuracy:true,timeout:timeoutMs,maximumAge:30000});
- });
-}
-async function copyText(text){
- if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true}
- const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
- const ok=document.execCommand("copy");ta.remove();return ok;
-}
-$("#copy-loc-btn").onclick=async()=>{
- const p=lastFix||await getFreshPosition(5000);
- if(!p){$("#location-result").textContent="Unable to get location yet. Press 'Show my location' and allow GPS.";return}
- const url=mapsUrl(p.coords.latitude,p.coords.longitude);
- await copyText(url);
- $("#location-result").textContent="Copied map link: "+url;
- logActivity("actions");
-};
-$("#share-loc-btn").onclick=async()=>{
- const p=lastFix||await getFreshPosition(5000);
- if(!p){$("#location-result").textContent="Unable to get location yet. Press 'Show my location' and allow GPS.";return}
- const url=mapsUrl(p.coords.latitude,p.coords.longitude);
- const name=(read(K.profile,{}).name||"Me").trim();
- const text=`${name}: Here is my current location from SafeNet: ${url}`;
- logActivity("actions");
- if(navigator.share){try{await navigator.share({title:"My Live Location",text,url});return}catch{}}
- window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,"_blank","noopener");
-};
+    /* --- Offline Safety Guide Assistant (Phase 1) --- */
+    function replyFor(q) {
+      const t = q.toLowerCase();
+      if (/follow|stalk|danger|help|scared|attack|sos|unsafe|threat/.test(t))
+        return "If you feel unsafe right now: 1) Move immediately toward a well-lit, crowded shop, security desk, or police booth. 2) Open the SOS tab (or tap the red SOS button) to sound the siren, call 112, or send your GPS link via SMS/WhatsApp. 3) Stay on a phone call with a trusted contact until you reach safety.";
+      if (/number|helpline|police|112|911|emergency/.test(t))
+        return "Key emergency numbers: 112 (National Emergency, India & EU), 100 (Police), 1091 (Women's Helpline in India), 181 (Women Helpline), 911 (US/Canada). You can tap 'Call 112' directly inside the SOS screen.";
+      if (/walk|night|alone|dark|street/.test(t))
+        return "Walking alone tips: Stay in well-lit main streets, keep one earphone out to stay aware, share your live Google Maps link from the Location tab before leaving, and start a 15-minute Check-in Timer in Safety Schedule.";
+      if (/cab|taxi|auto|uber|ola|ride|bus/.test(t))
+        return "Cab/ride safety tips: Verify the vehicle plate and driver before boarding, sit behind the driver on the rear passenger side, share your live map link from SafeNet's Location screen with a trusted contact, and avoid falling asleep.";
+      return "I'm currently running in offline guide mode (live Gemini AI connects in Phase 3). Try asking about emergency numbers, walking alone, cab safety, or what to do if someone is following you.";
+    }
+    function sendChatMessage(v) {
+      const text = v.trim(); if (!text) return;
+      $("#chat-log").insertAdjacentHTML("beforeend", `<div class="item"><div><strong>You</strong><small>${esc(text)}</small></div></div><div class="item"><div><strong>SafeNet safety guide</strong><small>${esc(replyFor(text))}</small></div></div>`);
+    }
+    $("#chat-form").onsubmit = e => { e.preventDefault(); let input = e.target.elements.message; sendChatMessage(input.value); input.value = "" };
+    $$("#assistant-prompts [data-prompt]").forEach(b => b.addEventListener("click", () => sendChatMessage(b.dataset.prompt)));
 
-/* --- Real SOS Action Panel --- */
-function cleanDial(p=""){return String(p).replace(/[^\d+]/g,"")}
-function cleanWa(p=""){return String(p).replace(/\D/g,"")}
-async function openSosPanel(fromHold=false){
- const panel=$("#sos-panel"),status=$("#sos-status");
- panel.hidden=false;
- if(fromHold)logActivity("actions");
- const contacts=read(K.contacts),userName=(read(K.profile,{}).name||"SafeNet User").trim();
- const first=contacts.find(c=>cleanDial(c.phone));
- const callContact=$("#sos-call-contact");
- if(first){callContact.hidden=false;callContact.href=`tel:${cleanDial(first.phone)}`;callContact.textContent=`Call ${first.name}`}
- else{callContact.hidden=true}
- const applyMsg=p=>{
-  const locLink=p?mapsUrl(p.coords.latitude,p.coords.longitude):"";
-  const msg=locLink?`SOS EMERGENCY from ${userName}! I need help. My location: ${locLink}`:`SOS EMERGENCY from ${userName}! I need help. (GPS unavailable — please call me immediately.)`;
-  const smsTarget=first?cleanDial(first.phone):"";
-  const waTarget=first?cleanWa(first.phone):"";
-  $("#sos-sms-link").href=`sms:${smsTarget}?body=${encodeURIComponent(msg)}`;
-  $("#sos-wa-link").href=waTarget.length>=8?`https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;
-  $("#sos-copy-btn").onclick=async()=>{await copyText(msg);$("#sos-copy-btn").textContent="Copied!";setTimeout(()=>$("#sos-copy-btn").textContent="Copy SOS & map link",2000)};
-  return locLink;
- };
- applyMsg(lastFix);
- status.textContent="Getting your current GPS location…";
- const p=await getFreshPosition(4500);
- const locLink=applyMsg(p);
- status.textContent=locLink?`Location ready (${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}). Choose an action below:`:"Could not lock GPS yet — emergency call/SMS/WhatsApp links are ready below.";
-}
-function sosActivate(){openSosPanel(true)}
-$("#sos-preview-btn").onclick=()=>openSosPanel(false);
-$("#sos-dismiss-btn").onclick=()=>{$("#sos-panel").hidden=true;stopSiren()};
-$("#sos-siren-btn").onclick=toggleSiren;
-$("#sos-siren-quick").onclick=toggleSiren;
-(function(){const b=$("#sos-trigger"),w=$("#beacon");let t=null;
- const stop=()=>{clearTimeout(t);t=null;w.classList.remove("holding")};
- const start=()=>{if(t)return;w.classList.add("holding");t=setTimeout(()=>{stop();if(navigator.vibrate)navigator.vibrate([120,60,120]);sosActivate()},1400)};
- b.addEventListener("pointerdown",e=>{e.preventDefault();start()});
- ["pointerup","pointerleave","pointercancel","blur","keyup"].forEach(ev=>b.addEventListener(ev,stop));
- b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();start()}});
- b.addEventListener("contextmenu",e=>e.preventDefault());})();
+    const menuToggle = $("#menu-toggle"), drawerBackdrop = $("#drawer-backdrop");
+    function closeMenu() { document.body.classList.remove("menu-open"); menuToggle?.setAttribute("aria-expanded", "false") }
+    menuToggle?.addEventListener("click", () => { const opened = document.body.classList.toggle("menu-open"); menuToggle.setAttribute("aria-expanded", String(opened)) });
+    drawerBackdrop?.addEventListener("click", closeMenu);
+    $$(".nav [data-go]").forEach(b => b.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu() });
 
-/* --- Notifications & Check-in Timers --- */
-function syncNotifUI(){
- const tag=$("#notif-status"),settingsTag=$("#settings-notif-tag");
- if(!("Notification" in window)){
-  if(tag){tag.textContent="Not supported";tag.classList.add("warn")}
-  if(settingsTag){settingsTag.textContent="Not supported";settingsTag.classList.add("warn")}
-  return;
- }
- const perm=Notification.permission;
- const label=perm==="granted"?"Enabled":perm==="denied"?"Blocked in browser":"Not enabled";
- [tag,settingsTag].forEach(el=>{if(!el)return;el.textContent=label;el.classList.toggle("warn",perm!=="granted")});
-}
-$("#notif-btn").onclick=async()=>{
- if(!("Notification" in window)){alert("Browser notifications are not supported on this browser.");return}
- await Notification.requestPermission();
- syncNotifUI();
-};
-function triggerCheckinAlert(title,subtitle){
- $("#checkin-alert-title").textContent=title;
- $("#checkin-alert-sub").textContent=subtitle;
- $("#checkin-alert").hidden=false;
- if("Notification" in window&&Notification.permission==="granted"){
-  new Notification("SafeNet Check-in",{body:title+" — "+subtitle});
- }
-}
-$("#checkin-safe-btn").onclick=()=>{$("#checkin-alert").hidden=true;logActivity("checkins")};
-$("#manual-checkin-btn").onclick=()=>{logActivity("checkins");const b=$("#manual-checkin-btn");b.textContent="Check-in logged ✓";setTimeout(()=>b.textContent='Log "I\'m Safe" check-in now',2000)};
+    /* --- Supabase Auth, Cloud Sync & Live Viewer --- */
+    function updateCloudUI() {
+      const configured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && sb);
+      const signedIn = Boolean(configured && currentUser);
+      const tag = $("#cloud-status-tag"), note = $("#cloud-config-note"), form = $("#auth-form"), box = $("#auth-signed-in");
+      const cTag = $("#contacts-privacy-tag"), cDesc = $("#contacts-privacy-desc");
+      const sTag = $("#settings-storage-tag"), sDesc = $("#settings-storage-desc"), syncTag = $("#settings-sync-tag");
+      if (!configured) {
+        tag.textContent = "Setup needed"; tag.classList.add("warn");
+        note.textContent = "Paste your Supabase URL and anon key in index.html to enable cloud login and live tracking links.";
+        form.hidden = true; box.hidden = true;
+      } else if (signedIn) {
+        tag.textContent = "Cloud synced"; tag.classList.remove("warn");
+        note.textContent = "Your profile, contacts, and reminders sync with your Supabase account.";
+        form.hidden = true; box.hidden = false; $("#auth-user-email").textContent = currentUser.email || "Signed-in user";
+      } else {
+        tag.textContent = "Ready to sign in"; tag.classList.add("warn");
+        note.textContent = "Sign in or create a free account to sync across devices and share live tracking links.";
+        form.hidden = false; box.hidden = true;
+      }
+      if (cTag) { cTag.textContent = signedIn ? "Cloud synced (Supabase)" : "Local browser storage"; cTag.classList.toggle("warn", !signedIn) }
+      if (cDesc) cDesc.textContent = signedIn ? "Your contacts are synced securely to your Supabase account." : "Contacts are stored in this browser until you sign in to sync across devices.";
+      if (sTag) { sTag.textContent = signedIn ? "Cloud synced" : "Local"; sTag.classList.toggle("warn", !signedIn) }
+      if (sDesc) sDesc.textContent = signedIn ? "Synced with Supabase (protected by Row Level Security)." : "Stored locally in this browser until signed in.";
+      if (syncTag) { syncTag.textContent = signedIn ? "Synced" : "Not signed in"; syncTag.classList.toggle("warn", !signedIn) }
+    }
 
-let countdownEnd=null,countdownInterval=null;
-function stopCountdown(msg="No active countdown timer."){
- clearInterval(countdownInterval);countdownInterval=null;countdownEnd=null;
- $("#timer-status").textContent=msg;$("#timer-cancel-btn").hidden=true;
-}
-function startCountdown(mins){
- stopCountdown();
- countdownEnd=Date.now()+mins*60000;
- $("#timer-cancel-btn").hidden=false;
- const tick=()=>{
-  const rem=Math.max(0,countdownEnd-Date.now());
-  if(rem<=0){
-   stopCountdown("Check-in timer finished!");
-   triggerCheckinAlert("Check-in timer ended","Please confirm you are safe.");
-   go("schedule");
-   return;
-  }
-  const m=Math.floor(rem/60000),s=Math.floor((rem%60000)/1000);
-  $("#timer-status").textContent=`Check-in due in ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
- };
- tick();countdownInterval=setInterval(tick,1000);
-}
-$$("[data-timer]").forEach(b=>b.addEventListener("click",()=>startCountdown(Number(b.dataset.timer))));
-$("#timer-cancel-btn").onclick=()=>stopCountdown("Timer cancelled.");
+    async function syncFromCloud() {
+      if (!sb || !currentUser) return;
+      const uid = currentUser.id;
+      // Sync profile
+      const { data: prof } = await sb.from("profiles").select("name,email,phone").eq("id", uid).maybeSingle();
+      const localProf = read(K.profile, {});
+      if (prof && (prof.name || prof.phone || prof.email)) {
+        save(K.profile, { name: prof.name || "", email: prof.email || currentUser.email || "", phone: prof.phone || "" });
+      } else if (localProf.name || localProf.phone || currentUser.email) {
+        const merged = { name: localProf.name || "", email: localProf.email || currentUser.email || "", phone: localProf.phone || "" };
+        await sb.from("profiles").upsert({ id: uid, ...merged, updated_at: new Date().toISOString() });
+        save(K.profile, merged);
+      }
+      // Sync contacts
+      const { data: cloudContacts } = await sb.from("contacts").select("id,name,phone,relation").eq("user_id", uid).order("created_at");
+      const localContacts = read(K.contacts);
+      if (cloudContacts && cloudContacts.length) {
+        save(K.contacts, cloudContacts);
+      } else if (localContacts.length) {
+        const rows = localContacts.map(c => ({ user_id: uid, name: c.name, phone: c.phone, relation: c.relation || "" }));
+        const { data: inserted } = await sb.from("contacts").insert(rows).select("id,name,phone,relation");
+        if (inserted) save(K.contacts, inserted);
+      }
+      // Sync schedules
+      const { data: cloudSched } = await sb.from("schedules").select("id,title,day,time").eq("user_id", uid).order("created_at");
+      const localSched = read(K.schedule);
+      if (cloudSched && cloudSched.length) {
+        save(K.schedule, cloudSched);
+      } else if (localSched.length) {
+        const rows = localSched.map(x => ({ user_id: uid, title: x.title, day: x.day, time: x.time }));
+        const { data: inserted } = await sb.from("schedules").insert(rows).select("id,title,day,time");
+        if (inserted) save(K.schedule, inserted);
+      }
+      updateProfile(); renderContacts(); renderSchedule(); refreshDashboard();
+    }
 
-const firedReminders=new Set();
-function dayMatches(rule,now){
- const d=now.getDay(),names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
- if(rule==="Every day")return true;
- if(rule==="Weekdays")return d>=1&&d<=5;
- if(rule==="Weekends")return d===0||d===6;
- return rule===names[d];
-}
-setInterval(()=>{
- const now=new Date(),hhmm=`${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
- const today=localDateKey(now);
- read(K.schedule).forEach((r,i)=>{
-  const stamp=`${today}|${i}|${r.time}`;
-  if(r.time===hhmm&&dayMatches(r.day,now)&&!firedReminders.has(stamp)){
-   firedReminders.add(stamp);
-   triggerCheckinAlert(`Scheduled check-in: ${r.title}`,`${r.day} at ${r.time} — tap "I'm Safe" to log it.`);
-  }
- });
-},15000);
+    $("#auth-form").onsubmit = async e => {
+      e.preventDefault(); if (!sb) return;
+      const f = new FormData(e.target), msg = $("#auth-msg");
+      msg.textContent = "Signing in…";
+      const { error } = await sb.auth.signInWithPassword({ email: f.get("email").trim(), password: f.get("password") });
+      msg.textContent = error ? error.message : "Signed in! Syncing your data…";
+    };
+    $("#signup-btn").onclick = async () => {
+      if (!sb) return;
+      const form = $("#auth-form"), msg = $("#auth-msg");
+      if (!form.reportValidity()) return;
+      const f = new FormData(form);
+      msg.textContent = "Creating account…";
+      const { data, error } = await sb.auth.signUp({ email: f.get("email").trim(), password: f.get("password") });
+      if (error) { msg.textContent = error.message; return }
+      msg.textContent = data.session ? "Account created & signed in!" : "Account created! Check your email to confirm, then log in.";
+    };
+    $("#logout-btn").onclick = async () => {
+      if (!sb) return;
+      await resetTrackUI();
+      await sb.auth.signOut();
+      [K.contacts, K.schedule, K.profile].forEach(k => localStorage.removeItem(k));
+      updateProfile(); renderContacts(); renderSchedule(); refreshDashboard();
+      $("#auth-msg").textContent = "Signed out.";
+    };
+    $("#sync-now-btn").onclick = async () => {
+      $("#auth-msg").textContent = "Syncing…";
+      await syncFromCloud();
+      $("#auth-msg").textContent = "Cloud sync complete.";
+    };
 
-/* --- Offline Safety Guide Assistant (Phase 1) --- */
-function replyFor(q){
- const t=q.toLowerCase();
- if(/follow|stalk|danger|help|scared|attack|sos|unsafe|threat/.test(t))
-  return "If you feel unsafe right now: 1) Move immediately toward a well-lit, crowded shop, security desk, or police booth. 2) Open the SOS tab (or tap the red SOS button) to sound the siren, call 112, or send your GPS link via SMS/WhatsApp. 3) Stay on a phone call with a trusted contact until you reach safety.";
- if(/number|helpline|police|112|911|emergency/.test(t))
-  return "Key emergency numbers: 112 (National Emergency, India & EU), 100 (Police), 1091 (Women's Helpline in India), 181 (Women Helpline), 911 (US/Canada). You can tap 'Call 112' directly inside the SOS screen.";
- if(/walk|night|alone|dark|street/.test(t))
-  return "Walking alone tips: Stay in well-lit main streets, keep one earphone out to stay aware, share your live Google Maps link from the Location tab before leaving, and start a 15-minute Check-in Timer in Safety Schedule.";
- if(/cab|taxi|auto|uber|ola|ride|bus/.test(t))
-  return "Cab/ride safety tips: Verify the vehicle plate and driver before boarding, sit behind the driver on the rear passenger side, share your live map link from SafeNet's Location screen with a trusted contact, and avoid falling asleep.";
- return "I'm currently running in offline guide mode (live Gemini AI connects in Phase 3). Try asking about emergency numbers, walking alone, cab safety, or what to do if someone is following you.";
-}
-function sendChatMessage(v){
- const text=v.trim();if(!text)return;
- $("#chat-log").insertAdjacentHTML("beforeend",`<div class="item"><div><strong>You</strong><small>${esc(text)}</small></div></div><div class="item"><div><strong>SafeNet safety guide</strong><small>${esc(replyFor(text))}</small></div></div>`);
-}
-$("#chat-form").onsubmit=e=>{e.preventDefault();let input=e.target.elements.message;sendChatMessage(input.value);input.value=""};
-$$("#assistant-prompts [data-prompt]").forEach(b=>b.addEventListener("click",()=>sendChatMessage(b.dataset.prompt)));
+    function renderRemoteFix(d) {
+      if (!d) return;
+      const banner = $("#viewer-banner"), title = $("#viewer-title"), sub = $("#viewer-sub"), vTag = $("#viewer-tag");
+      banner.hidden = false;
+      if (d.is_active === false) {
+        vTag.textContent = "Ended"; vTag.classList.add("warn");
+        title.textContent = (d.sharer_name || "SafeNet User") + " stopped live sharing";
+        sub.textContent = d.updated_at ? `Last update: ${new Date(d.updated_at).toLocaleTimeString()}` : "Session ended.";
+        return;
+      }
+      vTag.textContent = "Live"; vTag.classList.remove("warn");
+      title.textContent = `Watching ${d.sharer_name || "SafeNet User"}'s live location`;
+      sub.textContent = `Updated ${new Date(d.updated_at || Date.now()).toLocaleTimeString()}`;
+      if (typeof d.lat === "number" && typeof d.lng === "number") {
+        plotCoordinates(d.lat, d.lng, d.accuracy, d.speed, d.updated_at, true, true);
+      }
+    }
+    async function startViewer(token) {
+      viewerToken = token; go("location");
+      $("#viewer-banner").hidden = false;
+      if (!sb) {
+        $("#viewer-title").textContent = "Live viewer unavailable";
+        $("#viewer-sub").textContent = "Supabase is not configured in this file yet.";
+        return;
+      }
+      const fetchOnce = async () => {
+        const { data, error } = await sb.rpc("get_live_session", { p_token: token });
+        if (error || !data || !data.length) {
+          $("#viewer-title").textContent = "Live session not found";
+          $("#viewer-sub").textContent = "This tracking link may have expired or is invalid.";
+          return false;
+        }
+        renderRemoteFix(data[0]);
+        return data[0].is_active !== false;
+      };
+      await fetchOnce();
+      viewerChannel = sb.channel("track:" + token).on("broadcast", { event: "location" }, ({ payload }) => renderRemoteFix(payload)).subscribe();
+      viewerPoll = setInterval(async () => { const active = await fetchOnce(); if (!active) { clearInterval(viewerPoll); viewerPoll = null } }, 10000);
+    }
 
-const menuToggle=$("#menu-toggle"),drawerBackdrop=$("#drawer-backdrop");
-function closeMenu(){document.body.classList.remove("menu-open");menuToggle?.setAttribute("aria-expanded","false")}
-menuToggle?.addEventListener("click",()=>{const opened=document.body.classList.toggle("menu-open");menuToggle.setAttribute("aria-expanded",String(opened))});
-drawerBackdrop?.addEventListener("click",closeMenu);
-$$(".nav [data-go]").forEach(b=>b.addEventListener("click",closeMenu));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+    async function initSupabase() {
+      if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase?.createClient) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data: { session } } = await sb.auth.getSession();
+        currentUser = session?.user || null;
+        updateCloudUI();
+        if (currentUser) await syncFromCloud();
+        sb.auth.onAuthStateChange(async (_event, session) => {
+          currentUser = session?.user || null;
+          updateCloudUI();
+          if (currentUser) { await syncFromCloud(); $("#auth-msg").textContent = "" }
+        });
+      } else {
+        updateCloudUI();
+      }
+      if (location.hash.startsWith("#track=")) {
+        const tok = location.hash.slice("#track=".length).trim();
+        if (tok) startViewer(tok);
+      } else {
+        const start = location.hash.slice(1); if (titles[start]) go(start);
+      }
+    }
 
-applyTheme(localStorage.getItem(THEME_KEY)||"daylight");
-updateProfile();refreshDashboard();renderContacts();renderSchedule();syncNotifUI();
-const start=location.hash.slice(1);if(titles[start])go(start);
-</script>
-</body></html>
+    applyTheme(localStorage.getItem(THEME_KEY) || "daylight");
+    updateProfile(); refreshDashboard(); renderContacts(); renderSchedule(); syncNotifUI(); updateCloudUI();
+    window.addEventListener("DOMContentLoaded", initSupabase);
+  </script>
+</body>
+
+</html>
