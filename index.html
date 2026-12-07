@@ -1763,7 +1763,7 @@
 
   <script>
     // Phase 2: Paste your Supabase Project URL and anon public key below
-    const SUPABASE_URL = "https://rwkbgwtmzoconadmomca.supabase.co/rest/v1/";
+    const SUPABASE_URL = "https://rwkbgwtmzoconadmomca.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_xQ1AEHOdBUiWrin1YBMmmw_CffE8TqB";
 
     let sb = null, currentUser = null, viewerToken = null, viewerPoll = null, viewerChannel = null;
@@ -2362,7 +2362,8 @@
 
     async function initSupabase() {
       if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase?.createClient) {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const cleanUrl = new URL(SUPABASE_URL).origin;
+        sb = window.supabase.createClient(cleanUrl, SUPABASE_ANON_KEY);
         const { data: { session } } = await sb.auth.getSession();
         currentUser = session?.user || null;
         updateCloudUI();
