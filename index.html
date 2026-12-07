@@ -1479,8 +1479,8 @@
               <button class="btn" type="button" id="sos-copy-btn">Copy SOS &amp; map link</button>
               <button class="btn danger" type="button" id="sos-siren-btn">Sound alarm siren</button>
             </div>
-            <small class="muted">Calls, SMS, and WhatsApp open your phone's apps pre-filled with your location.
-              Automatic background alerts will be added in Phase 3.</small>
+            <small class="muted" id="sos-auto-status">Calls, SMS, and WhatsApp open your phone's apps pre-filled with
+              your location.</small>
           </div>
         </article>
         <div class="notice">If you are in immediate danger, call local emergency services (112 / 911) directly. Do not
@@ -1615,10 +1615,13 @@
       </section>
 
       <section class="view" id="view-assistant">
-        <div class="notice">If you may be in immediate danger, contact local emergency services (112 / 911) or a trusted
-          person. Offline guidance is shown below (live AI connects in Phase 3).</div>
+        <div class="notice" id="assistant-notice">If you may be in immediate danger, contact local emergency services
+          (112 / 911) or a trusted
+          person. Offline guidance is shown below until you connect your Cloudflare Worker.</div>
         <article class="card">
-          <h2>Safety chat</h2>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <h2>Safety chat</h2><span class="tag warn" id="assistant-mode-tag">Offline guide</span>
+          </div>
           <p>Ask for safety tips, emergency helpline guidance, or how to use SafeNet features.</p>
           <div class="quick-pills" id="assistant-prompts">
             <button class="btn" type="button" data-prompt="What are the emergency helpline numbers?">Emergency
@@ -1630,8 +1633,8 @@
           </div>
           <div class="list" id="chat-log">
             <div class="item">
-              <div><strong>SafeNet safety guide</strong><small>Ask a safety question or tap a quick topic above. (Live
-                  Gemini AI will be connected in Phase 3.)</small></div>
+              <div><strong>SafeNet safety guide</strong><small id="assistant-welcome">Ask a safety question or tap a
+                  quick topic above.</small></div>
             </div>
           </div>
           <form id="chat-form">
@@ -1747,7 +1750,8 @@
                   enabled</span></div>
               <div class="item"><strong>Cloud account sync</strong><span class="tag warn" id="settings-sync-tag">Not
                   signed in</span></div>
-              <div class="item"><strong>Background SOS alerts</strong><span class="tag warn">Phase 3 (Worker)</span>
+              <div class="item"><strong>Background SOS alerts</strong><span class="tag warn"
+                  id="settings-worker-tag">Setup needed (Phase 3)</span>
               </div>
             </div>
           </article>
@@ -1765,7 +1769,10 @@
     // Phase 2: Paste your Supabase Project URL and anon public key below
     const SUPABASE_URL = "https://rwkbgwtmzoconadmomca.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_xQ1AEHOdBUiWrin1YBMmmw_CffE8TqB";
+    // Phase 3: Paste your deployed Cloudflare Worker URL below (e.g. "https://safenet-worker.yourname.workers.dev")
+    const WORKER_URL = "https://safenet-worker.zameer00-dev.workers.dev";
 
+    const workerBase = () => { try { return WORKER_URL ? new URL(WORKER_URL).origin : "" } catch { return "" } };
     let sb = null, currentUser = null, viewerToken = null, viewerPoll = null, viewerChannel = null;
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
     const K = { contacts: "safenet_contacts", schedule: "safenet_schedule", profile: "safenet_profile", activity: "safenet_activity" };
@@ -2107,9 +2114,38 @@
       };
       applyMsg(lastFix);
       status.textContent = "Getting your current GPS location…";
+      const autoStatus = $("#sos-auto-status");
       const p = await getFreshPosition(4500);
       const locLink = applyMsg(p);
       status.textContent = locLink ? `Location ready (${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}). Choose an action below:` : "Could not lock GPS yet — emergency call/SMS/WhatsApp links are ready below.";
+
+      const wb = workerBase();
+      if (fromHold && wb) {
+        autoStatus.textContent = "Sending automatic SOS alert via Cloudflare Worker…";
+        try {
+          const res = await fetch(`${wb}/sos`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              userName,
+              mapsUrl: locLink,
+              liveTrackUrl: activeShareToken ? liveTrackUrl(activeShareToken) : ""
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (data.sent) {
+            autoStatus.textContent = "✓ Automatic Telegram SOS alert sent with your location!";
+          } else {
+            autoStatus.textContent = data.reason || "Automatic Telegram alert skipped; use Call / SMS / WhatsApp buttons above.";
+          }
+        } catch {
+          autoStatus.textContent = "Could not reach Worker for automatic alert — use Call / SMS / WhatsApp buttons above.";
+        }
+      } else {
+        autoStatus.textContent = wb
+          ? "Tip: Hold the SOS button for 1.4s to trigger an automatic Telegram alert."
+          : "Calls, SMS, and WhatsApp open your phone's apps pre-filled with your location.";
+      }
     }
     function sosActivate() { openSosPanel(true) }
     $("#sos-preview-btn").onclick = () => openSosPanel(false);
@@ -2212,12 +2248,49 @@
         return "Cab/ride safety tips: Verify the vehicle plate and driver before boarding, sit behind the driver on the rear passenger side, share your live map link from SafeNet's Location screen with a trusted contact, and avoid falling asleep.";
       return "I'm currently running in offline guide mode (live Gemini AI connects in Phase 3). Try asking about emergency numbers, walking alone, cab safety, or what to do if someone is following you.";
     }
-    function sendChatMessage(v) {
+    const chatHistory = [];
+    async function sendChatMessage(v) {
       const text = v.trim(); if (!text) return;
-      $("#chat-log").insertAdjacentHTML("beforeend", `<div class="item"><div><strong>You</strong><small>${esc(text)}</small></div></div><div class="item"><div><strong>SafeNet safety guide</strong><small>${esc(replyFor(text))}</small></div></div>`);
+      const log = $("#chat-log"), wb = workerBase();
+      log.insertAdjacentHTML("beforeend", `<div class="item"><div><strong>You</strong><small>${esc(text)}</small></div></div>`);
+      const replyEl = document.createElement("div");
+      replyEl.className = "item";
+      replyEl.innerHTML = `<div><strong>${wb ? "SafeNet AI" : "SafeNet safety guide"}</strong><small>${wb ? "Thinking…" : esc(replyFor(text))}</small></div>`;
+      log.appendChild(replyEl);
+      replyEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (!wb) return;
+
+      const small = replyEl.querySelector("small");
+      try {
+        const res = await fetch(`${wb}/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, history: chatHistory.slice(-6) })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.reply) throw new Error(data.error || "AI unavailable");
+        chatHistory.push({ role: "user", text }, { role: "model", text: data.reply });
+        small.innerHTML = esc(data.reply).replace(/\n/g, "<br>");
+      } catch (err) {
+        small.innerHTML = `${esc(replyFor(text))}<br><span class="muted">(Live AI fallback: ${esc(err.message)})</span>`;
+      }
     }
     $("#chat-form").onsubmit = e => { e.preventDefault(); let input = e.target.elements.message; sendChatMessage(input.value); input.value = "" };
     $$("#assistant-prompts [data-prompt]").forEach(b => b.addEventListener("click", () => sendChatMessage(b.dataset.prompt)));
+
+    function updateWorkerUI() {
+      const wb = workerBase();
+      const modeTag = $("#assistant-mode-tag"), notice = $("#assistant-notice"), welcome = $("#assistant-welcome");
+      const wTag = $("#settings-worker-tag");
+      if (modeTag) { modeTag.textContent = wb ? "Live Gemini AI" : "Offline guide"; modeTag.classList.toggle("warn", !wb) }
+      if (notice) notice.textContent = wb
+        ? "If you may be in immediate danger, contact local emergency services (112 / 911) or a trusted person. AI guidance cannot dispatch police or verify your surroundings."
+        : "If you may be in immediate danger, contact local emergency services (112 / 911) or a trusted person. Offline guidance is shown below until you connect your Cloudflare Worker.";
+      if (welcome) welcome.textContent = wb
+        ? "Live Gemini AI is connected. Ask any safety question or tap a quick topic above."
+        : "Ask a safety question or tap a quick topic above. (Paste WORKER_URL in index.html to enable live Gemini AI.)";
+      if (wTag) { wTag.textContent = wb ? "Connected (Worker)" : "Setup needed (Phase 3)"; wTag.classList.toggle("warn", !wb) }
+    }
 
     const menuToggle = $("#menu-toggle"), drawerBackdrop = $("#drawer-backdrop");
     function closeMenu() { document.body.classList.remove("menu-open"); menuToggle?.setAttribute("aria-expanded", "false") }
@@ -2385,7 +2458,7 @@
     }
 
     applyTheme(localStorage.getItem(THEME_KEY) || "daylight");
-    updateProfile(); refreshDashboard(); renderContacts(); renderSchedule(); syncNotifUI(); updateCloudUI();
+    updateProfile(); refreshDashboard(); renderContacts(); renderSchedule(); syncNotifUI(); updateCloudUI(); updateWorkerUI();
     window.addEventListener("DOMContentLoaded", initSupabase);
   </script>
 </body>
